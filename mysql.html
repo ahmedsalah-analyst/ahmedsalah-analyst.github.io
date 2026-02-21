@@ -8,53 +8,142 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet"/>
     <style>
-        body { font-family: 'Cairo', sans-serif; }
-        .project-card { position: relative; overflow: hidden; transition: transform 0.3s; }
-        .project-card:hover { transform: translateY(-5px); }
+        body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        
+        /* تأثيرات كارت المشروع */
+        .project-card { position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .project-card:hover { transform: translateY(-10px); }
+        .project-card img { transition: transform 0.6s ease; }
+        .project-card:hover img { transform: scale(1.1); }
+        
+        /* طبقة الـ Overlay الكحلية */
         .overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.6); color: white; opacity: 0;
-            transition: opacity 0.3s ease; display: flex; align-items: center;
-            justify-content: center; flex-direction: column; gap: 10px;
+            background: rgba(19, 33, 68, 0.85); /* كحلي شفاف */
+            backdrop-filter: blur(5px);
+            color: white; opacity: 0;
+            transition: all 0.3s ease; display: flex; align-items: center;
+            justify-content: center; flex-direction: column; gap: 15px;
+            z-index: 10;
         }
         .project-card:hover .overlay { opacity: 1; }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #132144; }
+        ::-webkit-scrollbar-thumb { background: #A64641; border-radius: 10px; }
     </style>
 </head>
-<body class="bg-gray-100">
-    <img alt="Background" class="absolute inset-0 w-full h-full object-cover -z-10" src="Home/background.jpg"/>
+<body class="bg-gray-900 min-h-screen relative">
+
+    <img alt="Background" class="fixed inset-0 w-full h-full object-cover -z-10 opacity-30" src="Home/background.jpg"/>
     
-    <main class="container mx-auto p-4 flex flex-col items-center min-h-screen">
-        <h1 class="text-3xl font-bold mb-8 text-center text-white">MySQL Projects</h1>
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-[#A64641] z-[100] transition-all duration-150" style="width: 0%"></div>
+
+    <main class="container mx-auto p-6 flex flex-col items-center">
+        <h1 class="text-4xl font-bold mb-12 text-center text-white border-b-4 border-[#A64641] pb-2 tracking-widest">
+            MySQL PROJECTS
+        </h1>
         
-        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl">
-<div class="bg-white rounded-lg shadow-md overflow-hidden project-card">
-     <img alt="صورة لمشروع Excel الثاني تعرض تحليل بيانات مع رسوم بيانية" class="w-full h-48 object-cover" height="400" src="MySql/erdplus.jpg" width="600"/>
-     <div class="overlay flex flex-col space-y-2">
-      <a class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 shadow-md" href="https://dbdiagram.io/d/6979f3ffbd82f5fce2e29467" target="_blank" title="Open the file in OneDrive">
-        Open
-       </a>
-     </div>
-     <div class="p-6">
-      <h2 class="text-xl font-bold mb-2">
-        Cost Control Project
-      </h2>
-      <p class="text-gray-600">
-        create 5 tables and make relationshib, for cost control.
-      </p>
-     </div>
-    </div>
-        </section>
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
+            
+            <div class="bg-white/95 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
+                <img alt="Cost Control Project" class="w-full h-52 object-cover" src="MySql/erdplus.jpg"/>
+                
+                <div class="overlay">
+                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] shadow-lg transition-all w-44 text-center font-bold border border-white/10" 
+                       href="https://dbdiagram.io/d/6979f3ffbd82f5fce2e29467" target="_blank">
+                       <i class="fas fa-external-link-alt mr-2"></i> Open ERD
+                    </a>
+
+                    <button class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] shadow-lg transition-all w-44 flex items-center justify-center font-bold border border-white/10"
+                            onclick="copyCodeFromFile('SQL_Codes/cost_control_sql.txt', this)">
+                        <i class="fas fa-copy mr-2"></i> 
+                        <span class="copy-text">Copy Code</span>
+                    </button>
+                </div>
+
+                <div class="p-6 text-right">
+                    <h2 class="text-xl font-bold mb-2 text-[#132144] text-left">Cost Control System</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed text-left">
+                        Architecture of a comprehensive cost control database. Includes 5 relational tables optimized for financial tracking.
+                    </p>
+                    <div class="mt-4 flex gap-2 justify-start">
+                        <span class="text-[10px] bg-[#132144]/10 text-[#132144] px-2 py-1 rounded font-bold uppercase">SQL</span>
+                        <span class="text-[10px] bg-[#A64641]/10 text-[#A64641] px-2 py-1 rounded font-bold uppercase">Database Design</span>
+                    </div>
+                </div>
+            </div>
+
+            </section>
     </main>
 
-    <footer class="bg-gray-800 text-white py-6 mt-10 w-full">
+    <footer class="bg-[#132144] text-white py-10 mt-20 w-full border-t border-white/10">
         <div class="container mx-auto text-center">
-            <div class="flex justify-center space-x-4">
-                <a href="mailto:ahmedsalahfarah733@gmail.com" class="text-2xl hover:text-blue-400"><i class="fas fa-envelope"></i></a>
-                <a href="https://github.com/ahfarah" class="text-2xl hover:text-gray-400"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/ahmed-salah-8a681a225/" class="text-2xl hover:text-blue-600"><i class="fab fa-linkedin-in"></i></a>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="mailto:ahmedsalahfarah733@gmail.com" class="text-2xl hover:text-[#A64641] transition-colors"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/ahfarah" class="text-2xl hover:text-[#A64641] transition-colors"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/ahmed-salah-8a681a225/" class="text-2xl hover:text-[#A64641] transition-colors"><i class="fab fa-linkedin-in"></i></a>
             </div>
-            <p class="mt-4 text-sm text-gray-400">© 2024 Ahmed Salah - Data Analyst Portfolio</p>
+            <p class="text-sm text-gray-400">© 2026 Ahmed Salah - MySQL Portfolio</p>
         </div>
     </footer>
+
+    <script>
+        // تحديث شريط التقدم العلوي
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // دالة النسخ الاحترافية
+        async function copyCodeFromFile(filePath, button) {
+            const btn = button;
+            const textSpan = btn.querySelector('.copy-text');
+            const icon = btn.querySelector('i');
+            const originalText = textSpan.innerText;
+
+            try {
+                // محاولة جلب الملف
+                const response = await fetch(filePath);
+                if (!response.ok) throw new Error('File not found');
+                const codeText = await response.text();
+
+                // محاولة النسخ للطريقة الحديثة
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(codeText);
+                } else {
+                    // طريقة احتياطية في حال تعطل الطريقة الحديثة
+                    const textArea = document.createElement("textarea");
+                    textArea.value = codeText;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                }
+
+                // تغيير الحالة للنجاح
+                textSpan.innerText = "Copied!";
+                icon.classList.replace('fa-copy', 'fa-check');
+                btn.classList.replace('bg-[#A64641]', 'bg-green-600');
+
+            } catch (err) {
+                console.error('Error Details:', err);
+                textSpan.innerText = "Error!";
+                btn.classList.replace('bg-[#A64641]', 'bg-red-600');
+                alert("تأكد من تشغيل الموقع عبر Live Server أو أن مسار الملف صحيح");
+            }
+
+            // العودة للوضع الأصلي بعد ثانيتين
+            setTimeout(() => {
+                textSpan.innerText = originalText;
+                if (icon.classList.contains('fa-check')) icon.classList.replace('fa-check', 'fa-copy');
+                btn.classList.remove('bg-green-600', 'bg-red-600');
+                btn.classList.add('bg-[#A64641]');
+            }, 2000);
+        }
+    </script>
 </body>
 </html>
