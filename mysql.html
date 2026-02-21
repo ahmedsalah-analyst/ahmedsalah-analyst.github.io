@@ -109,7 +109,8 @@
                 // محاولة جلب الملف
                 const response = await fetch(filePath);
                 if (!response.ok) throw new Error('File not found');
-                const codeText = await response.text();
+                const codeText = (await response.text()).trim();
+                if (!codeText) throw new Error('File is empty');
 
                 // محاولة النسخ للطريقة الحديثة
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -133,7 +134,7 @@
                 console.error('Error Details:', err);
                 textSpan.innerText = "Error!";
                 btn.classList.replace('bg-[#A64641]', 'bg-red-600');
-                alert("تأكد من تشغيل الموقع عبر Live Server أو أن مسار الملف صحيح");
+                alert("الملف غير متاح أو فارغ. تأكد من تشغيل الموقع عبر Live Server وأن ملف SQL يحتوي كود.");
             }
 
             // العودة للوضع الأصلي بعد ثانيتين
