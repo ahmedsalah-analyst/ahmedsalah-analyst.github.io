@@ -1,133 +1,142 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="description" content="Ahmed Salah – Power BI Dashboards Portfolio. Interactive business intelligence reports.">
+    <meta property="og:title" content="Power BI Projects | Ahmed Salah">
+    <meta property="og:description" content="Professional Power BI dashboards for sales, HR, medical, and financial analytics.">
+    <meta property="og:type" content="website">
     <title>Power BI Projects - Ahmed Salah</title>
+    <link rel="icon" type="image/jpeg" href="Home/ahmed salah.JPEG">
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' }</script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet"/>
-    <style>
-        body { font-family: 'Cairo', sans-serif; }
-        
-        /* تأثيرات حركة الكارت */
-        .project-card { 
-            position: relative; 
-            overflow: hidden; 
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-        }
-        .project-card:hover { 
-            transform: translateY(-10px); 
-        }
-        .project-card img { 
-            transition: transform 0.6s ease; 
-        }
-        .project-card:hover img { 
-            transform: scale(1.15); 
-        }
-
-        /* طبقة الـ Overlay الكحلية الخاصة بك */
-        .overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(19, 33, 68, 0.85); 
-            backdrop-filter: blur(5px);
-            color: white; opacity: 0;
-            transition: all 0.3s ease; display: flex; align-items: center;
-            justify-content: center; flex-direction: column; gap: 15px;
-            z-index: 10;
-        }
-        .project-card:hover .overlay { opacity: 1; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
+    <style>body { font-family: 'Cairo', sans-serif; }</style>
 </head>
-<body class="bg-gray-900 relative">
-    <img alt="Background" class="fixed inset-0 w-full h-full object-cover -z-10 opacity-30" src="Home/background.jpg"/>
-    
+<body class="bg-gray-900 relative transition-colors duration-300">
+    <img alt="Background" class="fixed inset-0 w-full h-full object-cover -z-10 opacity-30 dark:opacity-10" src="Home/background.jpg"/>
+
+    <!-- Back button -->
+    <a href="index.html"
+       class="fixed top-4 left-4 z-[200] bg-[#A64641]/80 text-white px-4 py-2 rounded-full backdrop-blur-sm hover:scale-105 transition-all shadow-lg flex items-center gap-2 text-sm font-bold">
+        <i class="fas fa-arrow-left"></i>
+        <span data-i18n="back-btn">Back</span>
+    </a>
+
+    <!-- Top-right controls -->
+    <div class="fixed top-4 right-4 flex gap-2 z-[200]">
+        <button id="lang-toggle" onclick="toggleLanguage()"
+                class="bg-[#595BA5]/80 text-white px-3 py-2 rounded-full text-sm font-bold backdrop-blur-sm hover:scale-105 transition-all shadow-lg">
+            العربية
+        </button>
+        <button onclick="toggleDarkMode()"
+                class="bg-[#595BA5]/80 text-white w-10 h-10 rounded-full backdrop-blur-sm hover:scale-105 transition-all shadow-lg flex items-center justify-center">
+            <i id="dark-icon" class="fas fa-moon"></i>
+        </button>
+    </div>
+
     <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-[#A64641] z-[100]" style="width: 0%"></div>
 
-    <main class="container mx-auto p-6 flex flex-col items-center min-h-screen">
-        <h1 class="text-4xl font-bold mb-10 text-center text-white border-b-4 border-[#A64641] pb-2">
+    <main class="container mx-auto p-6 flex flex-col items-center min-h-screen pt-20">
+        <h1 class="text-4xl font-bold mb-10 text-center text-white border-b-4 border-[#A64641] pb-2" data-i18n="page-title">
             Power BI Dashboards
         </h1>
-        
+
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
-            
+
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <img alt="Medical Dashboard" class="w-full h-48 object-cover" src="Power BI/Hospitals.png"/>
+                <img alt="Medical Dashboard" class="w-full h-48 object-cover" src="Power BI/Hospitals.png" loading="lazy"/>
                 <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg" href="https://app.powerbi.com/reportEmbed?reportId=86ee9c1f-8479-4d89-afc2-43e6ad500fb0&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
-                        <i class="fas fa-external-link-alt mr-2"></i> View Report
+                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="https://app.powerbi.com/reportEmbed?reportId=86ee9c1f-8479-4d89-afc2-43e6ad500fb0&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
+                        <i class="fas fa-external-link-alt mr-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg" href="Power BI/Medical.pbix" download>
-                        <i class="fas fa-download mr-2"></i> Download .pbix
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="Power BI/Medical.pbix" download>
+                        <i class="fas fa-download mr-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
                 </div>
                 <div class="p-6">
-                    <h2 class="text-xl font-bold mb-2 text-[#132144]">Medical Procedures Summary</h2>
-                    <p class="text-gray-600 text-sm">Distribution of exam tests across hospitals in Cairo and Giza regions.</p>
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj1-title">Medical Procedures Summary</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj1-desc">Distribution of exam tests across hospitals in Cairo and Giza regions.</p>
                 </div>
             </div>
 
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <img alt="Sales Report" class="w-full h-48 object-cover" src="Power BI/Salse Report.png"/>
+                <img alt="Sales Report" class="w-full h-48 object-cover" src="Power BI/Sales Report.png" loading="lazy"/>
                 <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg" href="https://app.powerbi.com/reportEmbed?reportId=9e6b0f45-a702-47e2-ad05-5b3c0823931e&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
-                        <i class="fas fa-external-link-alt mr-2"></i> View Report
+                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="https://app.powerbi.com/reportEmbed?reportId=9e6b0f45-a702-47e2-ad05-5b3c0823931e&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
+                        <i class="fas fa-external-link-alt mr-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg" href="Power BI/salse rebort.pbix" download>
-                        <i class="fas fa-download mr-2"></i> Download .pbix
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="Power BI/Sales Report.pbix" download>
+                        <i class="fas fa-download mr-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
                 </div>
                 <div class="p-6">
-                    <h2 class="text-xl font-bold mb-2 text-[#132144]">Business Sales Insights</h2>
-                    <p class="text-gray-600 text-sm">Visualization of critical business metrics for intuitive data-driven decisions.</p>
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj2-title">Business Sales Insights</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj2-desc">Visualization of key business metrics for data-driven decisions.</p>
                 </div>
             </div>
 
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <img alt="Data Modeling" class="w-full h-48 object-cover" src="Power BI/Data Modeling.png"/>
+                <img alt="Data Modeling" class="w-full h-48 object-cover" src="Power BI/Data Modeling.png" loading="lazy"/>
                 <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg" href="https://app.powerbi.com/reportEmbed?reportId=02f986d6-da84-40ac-ac50-40aee5006ae0&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
-                        <i class="fas fa-external-link-alt mr-2"></i> View Report
+                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="https://app.powerbi.com/reportEmbed?reportId=02f986d6-da84-40ac-ac50-40aee5006ae0&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
+                        <i class="fas fa-external-link-alt mr-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg" href="Power BI/Data Modeling.pbix" download>
-                        <i class="fas fa-download mr-2"></i> Download .pbix
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="Power BI/Data Modeling.pbix" download>
+                        <i class="fas fa-download mr-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
                 </div>
                 <div class="p-6">
-                    <h2 class="text-xl font-bold mb-2 text-[#132144]">Advanced Data Modeling</h2>
-                    <p class="text-gray-600 text-sm">Complex DAX measures and relationship modeling for deep business analytics.</p>
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj3-title">Advanced Data Modeling</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj3-desc">Complex DAX measures and relationship modeling for deep business analytics.</p>
                 </div>
             </div>
 
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <img alt="Absenteeism Dashboard" class="w-full h-48 object-cover" src="Power BI/Absenteeism Dashboard.png"/>
+                <img alt="Absenteeism Dashboard" class="w-full h-48 object-cover" src="Power BI/Absenteeism Dashboard.png" loading="lazy"/>
                 <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg" href="https://app.powerbi.com/reportEmbed?reportId=bdad2da2-fe93-40f2-8ac8-1f4169d0e5c6&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
-                        <i class="fas fa-external-link-alt mr-2"></i> View Report
+                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="https://app.powerbi.com/reportEmbed?reportId=bdad2da2-fe93-40f2-8ac8-1f4169d0e5c6&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
+                        <i class="fas fa-external-link-alt mr-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg" href="Power BI/Absenteeism Dashboard.pbix" download>
-                        <i class="fas fa-download mr-2"></i> Download .pbix
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="Power BI/Absenteeism Dashboard.pbix" download>
+                        <i class="fas fa-download mr-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
                 </div>
                 <div class="p-6">
-                    <h2 class="text-xl font-bold mb-2 text-[#132144]">HR Absenteeism Analysis</h2>
-                    <p class="text-gray-600 text-sm">Analyzing lateness patterns to enable HR management to take proactive actions.</p>
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj4-title">HR Absenteeism Analysis</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj4-desc">Analyzing lateness patterns to help HR management take proactive actions.</p>
                 </div>
             </div>
 
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <img alt="Voice Report" class="w-full h-48 object-cover" src="Power BI/Voice Report.png"/>
+                <img alt="Voice Report" class="w-full h-48 object-cover" src="Power BI/Voice Report.png" loading="lazy"/>
                 <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg" href="https://app.powerbi.com/reportEmbed?reportId=885888e2-3e63-47f6-8929-76762f29868e&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
-                        <i class="fas fa-external-link-alt mr-2"></i> View Report
+                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="https://app.powerbi.com/reportEmbed?reportId=885888e2-3e63-47f6-8929-76762f29868e&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
+                        <i class="fas fa-external-link-alt mr-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg" href="Power BI/Voice Report.pbix" download>
-                        <i class="fas fa-download mr-2"></i> Download .pbix
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="Power BI/Voice Report.pbix" download>
+                        <i class="fas fa-download mr-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
                 </div>
                 <div class="p-6">
-                    <h2 class="text-xl font-bold mb-2 text-[#132144]">Call Center Voice Report</h2>
-                    <p class="text-gray-600 text-sm">Tracking Service Level, PCA, and call volume across different time segments.</p>
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj5-title">Call Center Voice Report</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj5-desc">Tracking Service Level, PCA, and call volume across different time periods.</p>
                 </div>
             </div>
 
@@ -141,18 +150,41 @@
                 <a href="https://www.linkedin.com/in/ahmed-salah-8a681a225/" class="text-2xl hover:text-[#74B3AB] transition-all"><i class="fab fa-linkedin-in"></i></a>
                 <a href="https://github.com/ahfarah" class="text-2xl hover:text-[#74B3AB] transition-all"><i class="fab fa-github"></i></a>
             </div>
-            <p class="text-sm text-gray-400">© 2026 Ahmed Salah - Power BI Solutions Specialist</p>
+            <p class="text-sm text-gray-400">&copy; 2026 Ahmed Salah - Power BI Portfolio</p>
         </div>
     </footer>
 
+    <script src="js/shared.js"></script>
     <script>
-        // سكريبت شريط التقدم
-        window.onscroll = function() {
-            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            let scrolled = (winScroll / height) * 100;
-            document.getElementById("progress-bar").style.width = scrolled + "%";
+        const T = {
+            en: {
+                'back-btn': 'Back', 'page-title': 'Power BI Dashboards',
+                'btn-view': 'View Report', 'btn-download': 'Download .pbix',
+                'proj1-title': 'Medical Procedures Summary', 'proj1-desc': 'Distribution of exam tests across hospitals in Cairo and Giza regions.',
+                'proj2-title': 'Business Sales Insights', 'proj2-desc': 'Visualization of key business metrics for data-driven decisions.',
+                'proj3-title': 'Advanced Data Modeling', 'proj3-desc': 'Complex DAX measures and relationship modeling for deep business analytics.',
+                'proj4-title': 'HR Absenteeism Analysis', 'proj4-desc': 'Analyzing lateness patterns to help HR management take proactive actions.',
+                'proj5-title': 'Call Center Voice Report', 'proj5-desc': 'Tracking Service Level, PCA, and call volume across different time periods.',
+            },
+            ar: {
+                'back-btn': 'رجوع', 'page-title': 'لوحات Power BI',
+                'btn-view': 'عرض التقرير', 'btn-download': 'تحميل .pbix',
+                'proj1-title': 'ملخص الإجراءات الطبية', 'proj1-desc': 'توزيع الفحوصات عبر مستشفيات القاهرة والجيزة.',
+                'proj2-title': 'تحليلات مبيعات الأعمال', 'proj2-desc': 'تصور مرئي لمقاييس الأعمال الرئيسية لاتخاذ قرارات مبنية على البيانات.',
+                'proj3-title': 'نمذجة البيانات المتقدمة', 'proj3-desc': 'مقاييس DAX معقدة ونمذجة العلاقات لتحليلات الأعمال العميقة.',
+                'proj4-title': 'تحليل غيابات الموارد البشرية', 'proj4-desc': 'تحليل أنماط التأخر لمساعدة الموارد البشرية على اتخاذ إجراءات استباقية.',
+                'proj5-title': 'تقرير مركز الاتصالات', 'proj5-desc': 'تتبع مستوى الخدمة وحجم المكالمات عبر فترات زمنية مختلفة.',
+            }
         };
+
+        let currentLang = localStorage.getItem('lang') || 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            applyLanguage(T, currentLang);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => applyLanguage(T, currentLang));
     </script>
 </body>
 </html>

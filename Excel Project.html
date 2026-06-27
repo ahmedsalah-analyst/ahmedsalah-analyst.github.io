@@ -1,133 +1,142 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="description" content="Ahmed Salah – Excel Analytics Portfolio. View and download professional Excel projects.">
+    <meta property="og:title" content="Excel Projects | Ahmed Salah">
+    <meta property="og:description" content="Professional Excel projects including accounting systems, revenue trackers, and workforce tools.">
+    <meta property="og:type" content="website">
     <title>Excel Projects - Ahmed Salah</title>
+    <link rel="icon" type="image/jpeg" href="Home/ahmed salah.JPEG">
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' }</script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet"/>
-    <style>
-        body { font-family: 'Cairo', sans-serif; }
-        
-        /* تأثيرات حركة الكارت */
-        .project-card { 
-            position: relative; 
-            overflow: hidden; 
-            transition: all 0.4s ease-in-out; 
-        }
-        .project-card:hover { 
-            transform: translateY(-8px); 
-        }
-        .project-card img { 
-            transition: transform 0.5s ease; 
-        }
-        .project-card:hover img { 
-            transform: scale(1.1); 
-        }
-
-        /* طبقة الـ Overlay الكحلية */
-        .overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(19, 33, 68, 0.85); /* اللون الكحلي المختار */
-            backdrop-filter: blur(4px);
-            color: white; opacity: 0;
-            transition: all 0.3s ease; display: flex; align-items: center;
-            justify-content: center; flex-direction: column; gap: 12px;
-            z-index: 10;
-        }
-        .project-card:hover .overlay { opacity: 1; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
+    <style>body { font-family: 'Cairo', sans-serif; }</style>
 </head>
-<body class="bg-gray-900 relative">
-    <img alt="Background" class="fixed inset-0 w-full h-full object-cover -z-10 opacity-30" src="Home/background.jpg"/>
-    
+<body class="bg-gray-900 relative transition-colors duration-300">
+    <img alt="Background" class="fixed inset-0 w-full h-full object-cover -z-10 opacity-30 dark:opacity-10" src="Home/background.jpg"/>
+
+    <!-- Back button -->
+    <a href="index.html"
+       class="fixed top-4 left-4 z-[200] bg-[#A64641]/80 text-white px-4 py-2 rounded-full backdrop-blur-sm hover:scale-105 transition-all shadow-lg flex items-center gap-2 text-sm font-bold">
+        <i class="fas fa-arrow-left"></i>
+        <span data-i18n="back-btn">Back</span>
+    </a>
+
+    <!-- Top-right controls -->
+    <div class="fixed top-4 right-4 flex gap-2 z-[200]">
+        <button id="lang-toggle" onclick="toggleLanguage()"
+                class="bg-[#595BA5]/80 text-white px-3 py-2 rounded-full text-sm font-bold backdrop-blur-sm hover:scale-105 transition-all shadow-lg">
+            العربية
+        </button>
+        <button onclick="toggleDarkMode()"
+                class="bg-[#595BA5]/80 text-white w-10 h-10 rounded-full backdrop-blur-sm hover:scale-105 transition-all shadow-lg flex items-center justify-center">
+            <i id="dark-icon" class="fas fa-moon"></i>
+        </button>
+    </div>
+
     <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-[#A64641] z-[100]" style="width: 0%"></div>
 
-    <main class="container mx-auto p-6 flex flex-col items-center min-h-screen">
-        <h1 class="text-4xl font-bold mb-10 text-center text-white border-b-4 border-[#A64641] pb-2">
+    <main class="container mx-auto p-6 flex flex-col items-center min-h-screen pt-20">
+        <h1 class="text-4xl font-bold mb-10 text-center text-white border-b-4 border-[#A64641] pb-2" data-i18n="page-title">
             Excel Analytics Portfolio
         </h1>
-        
+
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
-            
+
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <img alt="Accountant Project" class="w-full h-48 object-cover" src="Excel/Accounting.png"/>
+                <img alt="Accountant Project" class="w-full h-48 object-cover" src="Excel/Accounting.png" loading="lazy"/>
                 <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg" href="https://1drv.ms/x/c/26e10097d7055f56/EX2ywxK9bmVCqyTEMjIFrw4B_WZHNRuIl55QaA6OoJk8GA?e=8UKsNR" target="_blank">
-                        <i class="fas fa-eye mr-2"></i> Open
+                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg"
+                       href="https://1drv.ms/x/c/26e10097d7055f56/EX2ywxK9bmVCqyTEMjIFrw4B_WZHNRuIl55QaA6OoJk8GA?e=8UKsNR" target="_blank">
+                        <i class="fas fa-eye mr-2"></i> <span data-i18n="btn-open">Open</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg" href="Excel/accountant.xlsx" download>
-                        <i class="fas fa-download mr-2"></i> Download
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg"
+                       href="Excel/accountant.xlsx" download>
+                        <i class="fas fa-download mr-2"></i> <span data-i18n="btn-download">Download</span>
                     </a>
                 </div>
                 <div class="p-6">
-                    <h2 class="text-xl font-bold mb-2 text-[#132144]">Accountant System</h2>
-                    <p class="text-gray-600 text-sm">General Journal, Ledger, and Income Statement templates for streamlined accounting.</p>
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj1-title">Accountant System</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj1-desc">General Journal, Ledger, and Income Statement templates for streamlined accounting.</p>
                 </div>
             </div>
 
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <img alt="Break Times Project" class="w-full h-48 object-cover" src="Excel/break.png"/>
+                <img alt="Break Times Project" class="w-full h-48 object-cover" src="Excel/break.png" loading="lazy"/>
                 <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg" href="https://1drv.ms/x/c/26e10097d7055f56/EWp0U6Ujm_lJqzEiJn6xQ9QBsGhTpL8PLPw2HLuxie95Cw?e=rtztEY" target="_blank">
-                        <i class="fas fa-eye mr-2"></i> Open
+                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg"
+                       href="https://1drv.ms/x/c/26e10097d7055f56/EWp0U6Ujm_lJqzEiJn6xQ9QBsGhTpL8PLPw2HLuxie95Cw?e=rtztEY" target="_blank">
+                        <i class="fas fa-eye mr-2"></i> <span data-i18n="btn-open">Open</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg" href="Excel/break.xlsx" download>
-                        <i class="fas fa-download mr-2"></i> Download
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg"
+                       href="Excel/break.xlsx" download>
+                        <i class="fas fa-download mr-2"></i> <span data-i18n="btn-download">Download</span>
                     </a>
                 </div>
                 <div class="p-6">
-                    <h2 class="text-xl font-bold mb-2 text-[#132144]">Break Times Tool</h2>
-                    <p class="text-gray-600 text-sm">Automated tool to calculate and manage staff break schedules effectively.</p>
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj2-title">Break Times Tool</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj2-desc">Automated tool to calculate and manage staff break schedules.</p>
                 </div>
             </div>
 
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <img alt="Excel Macro Project" class="w-full h-48 object-cover" src="Excel/macro.png"/>
+                <img alt="Excel Macro Project" class="w-full h-48 object-cover" src="Excel/macro.png" loading="lazy"/>
                 <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg" href="https://1drv.ms/x/c/26e10097d7055f56/EZukFBPROhtOnVr5695JV5wBQEvy_JUe6DRBYjLRBi1qvA?e=2GRqZk" target="_blank">
-                        <i class="fas fa-eye mr-2"></i> Open
+                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg"
+                       href="https://1drv.ms/x/c/26e10097d7055f56/EZukFBPROhtOnVr5695JV5wBQEvy_JUe6DRBYjLRBi1qvA?e=2GRqZk" target="_blank">
+                        <i class="fas fa-eye mr-2"></i> <span data-i18n="btn-open">Open</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg" href="Excel/macro.xlsm" download>
-                        <i class="fas fa-download mr-2"></i> Download
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg"
+                       href="Excel/macro.xlsm" download>
+                        <i class="fas fa-download mr-2"></i> <span data-i18n="btn-download">Download</span>
                     </a>
                 </div>
                 <div class="p-6">
-                    <h2 class="text-xl font-bold mb-2 text-[#132144]">VBA Macro Automation</h2>
-                    <p class="text-gray-600 text-sm">Custom Macro developed to automate value swapping between specific cell ranges.</p>
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj3-title">VBA Macro Automation</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj3-desc">Custom Macro to automate value swapping between specific cell ranges.</p>
                 </div>
             </div>
 
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <img alt="Sales Sheet" class="w-full h-48 object-cover" src="Excel/excel_salse.jpg"/>
+                <img alt="Sales Sheet" class="w-full h-48 object-cover" src="Excel/excel_salse.jpg" loading="lazy"/>
                 <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg" href="https://1drv.ms/x/c/26e10097d7055f56/IQA1rr1UHRrPQ7YAZ9P7JOq6ATF_mXyw75hTJemXaN5X4wk?e=GdJR7A" target="_blank">
-                        <i class="fas fa-eye mr-2"></i> Open
+                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg"
+                       href="https://1drv.ms/x/c/26e10097d7055f56/IQA1rr1UHRrPQ7YAZ9P7JOq6ATF_mXyw75hTJemXaN5X4wk?e=GdJR7A" target="_blank">
+                        <i class="fas fa-eye mr-2"></i> <span data-i18n="btn-open">Open</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg" href="Excel/sales.xlsx" download>
-                        <i class="fas fa-download mr-2"></i> Download
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg"
+                       href="Excel/sales.xlsx" download>
+                        <i class="fas fa-download mr-2"></i> <span data-i18n="btn-download">Download</span>
                     </a>
                 </div>
                 <div class="p-6">
-                    <h2 class="text-xl font-bold mb-2 text-[#132144]">Revenue Tracker</h2>
-                    <p class="text-gray-600 text-sm">Professional sales sheet for detailed tracking of revenues and expenses.</p>
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj4-title">Revenue Tracker</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj4-desc">Professional sales sheet for detailed tracking of revenues and expenses.</p>
                 </div>
             </div>
 
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <img alt="Workforce Tracker" class="w-full h-48 object-cover" src="Excel/Workforce & Attendance Tracker.jpg"/>
+                <img alt="Workforce Tracker" class="w-full h-48 object-cover" src="Excel/Workforce & Attendance Tracker.jpg" loading="lazy"/>
                 <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg" href="https://1drv.ms/x/c/26e10097d7055f56/IQD8DnBJ9penTbYUDHPkTZrnAUUKn-jMlOVtZ3HQ0d_1WhY?e=Qst43z" target="_blank">
-                        <i class="fas fa-eye mr-2"></i> Open
+                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg"
+                       href="https://1drv.ms/x/c/26e10097d7055f56/IQD8DnBJ9penTbYUDHPkTZrnAUUKn-jMlOVtZ3HQ0d_1WhY?e=Qst43z" target="_blank">
+                        <i class="fas fa-eye mr-2"></i> <span data-i18n="btn-open">Open</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg" href="Excel/Workforce & Attendance Tracker.xlsx" download>
-                        <i class="fas fa-download mr-2"></i> Download
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-40 text-center font-bold shadow-lg"
+                       href="Excel/Workforce & Attendance Tracker.xlsx" download>
+                        <i class="fas fa-download mr-2"></i> <span data-i18n="btn-download">Download</span>
                     </a>
                 </div>
                 <div class="p-6">
-                    <h2 class="text-xl font-bold mb-2 text-[#132144]">Workforce Tracker</h2>
-                    <p class="text-gray-600 text-sm">Complex system for staff attendance and daily labor requirement calculations.</p>
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj5-title">Workforce Tracker</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj5-desc">System for staff attendance and daily labor requirement calculations.</p>
                 </div>
             </div>
 
@@ -141,18 +150,41 @@
                 <a href="https://www.linkedin.com/in/ahmed-salah-8a681a225/" class="text-2xl hover:text-[#A64641] transition-all"><i class="fab fa-linkedin-in"></i></a>
                 <a href="https://github.com/ahfarah" class="text-2xl hover:text-[#A64641] transition-all"><i class="fab fa-github"></i></a>
             </div>
-            <p class="text-sm text-gray-400">© 2026 Ahmed Salah - Professional Excel Portfolio</p>
+            <p class="text-sm text-gray-400">&copy; 2026 Ahmed Salah - Excel Portfolio</p>
         </div>
     </footer>
 
+    <script src="js/shared.js"></script>
     <script>
-        // سكريبت شريط التقدم العلوي
-        window.onscroll = function() {
-            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            let scrolled = (winScroll / height) * 100;
-            document.getElementById("progress-bar").style.width = scrolled + "%";
+        const T = {
+            en: {
+                'back-btn': 'Back', 'page-title': 'Excel Analytics Portfolio',
+                'btn-open': 'Open', 'btn-download': 'Download',
+                'proj1-title': 'Accountant System', 'proj1-desc': 'General Journal, Ledger, and Income Statement templates for streamlined accounting.',
+                'proj2-title': 'Break Times Tool', 'proj2-desc': 'Automated tool to calculate and manage staff break schedules.',
+                'proj3-title': 'VBA Macro Automation', 'proj3-desc': 'Custom Macro to automate value swapping between specific cell ranges.',
+                'proj4-title': 'Revenue Tracker', 'proj4-desc': 'Professional sales sheet for detailed tracking of revenues and expenses.',
+                'proj5-title': 'Workforce Tracker', 'proj5-desc': 'System for staff attendance and daily labor requirement calculations.',
+            },
+            ar: {
+                'back-btn': 'رجوع', 'page-title': 'معرض مشاريع Excel',
+                'btn-open': 'مشاهدة', 'btn-download': 'تحميل',
+                'proj1-title': 'نظام المحاسبة', 'proj1-desc': 'قوالب لليومية العامة ودفتر الأستاذ وقائمة الدخل.',
+                'proj2-title': 'أداة أوقات الاستراحة', 'proj2-desc': 'أداة آلية لحساب وإدارة جداول استراحات الموظفين.',
+                'proj3-title': 'أتمتة VBA Macro', 'proj3-desc': 'ماكرو مخصص لأتمتة تبديل القيم بين نطاقات الخلايا.',
+                'proj4-title': 'متتبع الإيرادات', 'proj4-desc': 'جدول مبيعات احترافي لتتبع الإيرادات والمصروفات.',
+                'proj5-title': 'متتبع القوى العاملة', 'proj5-desc': 'نظام لتتبع حضور الموظفين واحتياجات العمل اليومية.',
+            }
         };
+
+        let currentLang = localStorage.getItem('lang') || 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            applyLanguage(T, currentLang);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => applyLanguage(T, currentLang));
     </script>
 </body>
 </html>
