@@ -54,6 +54,20 @@
 }
 
 /* ═══════════════════════════════════════════════
+   Home page background — the browser picks the size that fits the screen
+   ═══════════════════════════════════════════════ */
+.site-bg { background-image: url('../home/background-1280.webp'); }
+@media (min-width: 1281px), (min-width: 961px) and (min-resolution: 1.5dppx) {
+    .site-bg { background-image: url('../home/background-1920.webp'); }
+}
+@media (min-width: 1921px), (min-width: 1281px) and (min-resolution: 1.5dppx) {
+    .site-bg { background-image: url('../home/background-2560.webp'); }
+}
+@media (min-width: 2561px), (min-width: 1921px) and (min-resolution: 1.5dppx) {
+    .site-bg { background-image: url('../home/background-3840.webp'); }
+}
+
+/* ═══════════════════════════════════════════════
    Dark Mode — Body (all pages)
    ═══════════════════════════════════════════════ */
 .dark body {
