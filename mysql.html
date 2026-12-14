@@ -49,9 +49,9 @@
             MySQL PROJECTS
         </h1>
 
-        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
+        <section class="flex justify-center w-full max-w-6xl">
 
-            <div class="bg-white/95 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
+            <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
                 <img alt="Cost Control Project" class="w-full h-52 object-cover" src="MySql/erdplus.jpg" loading="lazy"/>
                 <div class="overlay">
                     <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] shadow-lg transition-all w-44 text-center font-bold border border-white/10"
@@ -76,64 +76,6 @@
                 </div>
             </div>
 
-            <!-- Project 2: Employee Management -->
-            <div class="bg-white/95 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <div class="w-full h-52 bg-gradient-to-br from-[#595BA5] to-[#132144] flex flex-col items-center justify-center gap-3">
-                    <i class="fas fa-users text-5xl text-white/80"></i>
-                    <span class="text-white/60 text-xs uppercase tracking-widest">Employee DB</span>
-                </div>
-                <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] shadow-lg transition-all w-44 text-center font-bold border border-white/10"
-                       href="https://github.com/ahfarah?tab=repositories" target="_blank">
-                        <i class="fab fa-github mr-2"></i> <span data-i18n="btn-github">View on GitHub</span>
-                    </a>
-                    <button class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] shadow-lg transition-all w-44 flex items-center justify-center font-bold border border-white/10"
-                            onclick="copyCodeFromFile('./SQL_Codes/employee_sql.txt', this)">
-                        <i class="fas fa-copy mr-2"></i>
-                        <span class="copy-text" data-i18n="btn-copy">Copy Code</span>
-                    </button>
-                </div>
-                <div class="p-6">
-                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj2-title">Employee Management System</h2>
-                    <p class="card-desc text-gray-600 text-sm leading-relaxed mb-4" data-i18n="proj2-desc">
-                        Database schema for managing employees, departments, salaries, and attendance records.
-                    </p>
-                    <div class="flex gap-2">
-                        <span class="badge-sql text-[10px] bg-[#132144]/10 text-[#132144] px-2 py-1 rounded font-bold uppercase">SQL</span>
-                        <span class="badge-db text-[10px] bg-[#A64641]/10 text-[#A64641] px-2 py-1 rounded font-bold uppercase">HR System</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 3: Sales Database -->
-            <div class="bg-white/95 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
-                <div class="w-full h-52 bg-gradient-to-br from-[#A64641] to-[#74B3AB] flex flex-col items-center justify-center gap-3">
-                    <i class="fas fa-chart-line text-5xl text-white/80"></i>
-                    <span class="text-white/60 text-xs uppercase tracking-widest">Sales DB</span>
-                </div>
-                <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] shadow-lg transition-all w-44 text-center font-bold border border-white/10"
-                       href="https://github.com/ahfarah?tab=repositories" target="_blank">
-                        <i class="fab fa-github mr-2"></i> <span data-i18n="btn-github">View on GitHub</span>
-                    </a>
-                    <button class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] shadow-lg transition-all w-44 flex items-center justify-center font-bold border border-white/10"
-                            onclick="copyCodeFromFile('./SQL_Codes/sales_sql.txt', this)">
-                        <i class="fas fa-copy mr-2"></i>
-                        <span class="copy-text" data-i18n="btn-copy">Copy Code</span>
-                    </button>
-                </div>
-                <div class="p-6">
-                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj3-title">Sales Tracking Database</h2>
-                    <p class="card-desc text-gray-600 text-sm leading-relaxed mb-4" data-i18n="proj3-desc">
-                        Relational database for tracking products, customers, orders, and monthly sales performance.
-                    </p>
-                    <div class="flex gap-2">
-                        <span class="badge-sql text-[10px] bg-[#132144]/10 text-[#132144] px-2 py-1 rounded font-bold uppercase">SQL</span>
-                        <span class="badge-db text-[10px] bg-[#A64641]/10 text-[#A64641] px-2 py-1 rounded font-bold uppercase">Sales</span>
-                    </div>
-                </div>
-            </div>
-
         </section>
     </main>
 
@@ -153,23 +95,15 @@
         const T = {
             en: {
                 'back-btn': 'Back', 'page-title': 'MySQL PROJECTS',
-                'btn-erd': 'Open ERD', 'btn-copy': 'Copy Code', 'btn-github': 'View on GitHub',
+                'btn-erd': 'Open ERD', 'btn-copy': 'Copy Code',
                 'proj1-title': 'Cost Control System',
                 'proj1-desc': 'Architecture of a comprehensive cost control database. Includes 5 relational tables optimized for financial tracking.',
-                'proj2-title': 'Employee Management System',
-                'proj2-desc': 'Database schema for managing employees, departments, salaries, and attendance records.',
-                'proj3-title': 'Sales Tracking Database',
-                'proj3-desc': 'Relational database for tracking products, customers, orders, and monthly sales performance.',
             },
             ar: {
                 'back-btn': 'رجوع', 'page-title': 'مشاريع MySQL',
-                'btn-erd': 'عرض ERD', 'btn-copy': 'نسخ الكود', 'btn-github': 'عرض على GitHub',
+                'btn-erd': 'عرض ERD', 'btn-copy': 'نسخ الكود',
                 'proj1-title': 'نظام مراقبة التكاليف',
                 'proj1-desc': 'تصميم قاعدة بيانات شاملة لمراقبة التكاليف. تتضمن 5 جداول مترابطة محسنة للتتبع المالي.',
-                'proj2-title': 'نظام إدارة الموظفين',
-                'proj2-desc': 'مخطط قاعدة بيانات لإدارة الموظفين والأقسام والرواتب وسجلات الحضور.',
-                'proj3-title': 'قاعدة بيانات تتبع المبيعات',
-                'proj3-desc': 'قاعدة بيانات علائقية لتتبع المنتجات والعملاء والطلبات وأداء المبيعات الشهرية.',
             }
         };
 
