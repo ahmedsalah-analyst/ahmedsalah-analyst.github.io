@@ -45,11 +45,13 @@
     <div class="relative z-10 flex items-center justify-center min-h-screen">
         <div class="flex flex-col items-center space-y-4">
             <a class="w-56 py-2 text-white bg-[#595BA5]/50 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#profile" data-i18n="nav-profile">Profile</a>
-            <a class="w-56 py-2 text-white bg-[#595BA5]/62 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#skills" data-i18n="nav-skills">Skills</a>
-            <a class="w-56 py-2 text-white bg-[#595BA5]/72 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#experience" data-i18n="nav-experience">Experience</a>
-            <a class="w-56 py-2 text-white bg-[#595BA5]/85 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#courses-projects" data-i18n="nav-courses">Courses &amp; Projects</a>
-            <a class="w-56 py-2 text-white bg-[#595BA5]/85 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#rate-feedback" data-i18n="nav-feedback">Rate &amp; Feedback</a>
-            <a class="w-56 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#testimonials" data-i18n="nav-testimonials">What People Say</a>
+            <a class="w-56 py-2 text-white bg-[#595BA5]/60 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#services" data-i18n="nav-services">Services</a>
+            <a class="w-56 py-2 text-white bg-[#595BA5]/70 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#skills" data-i18n="nav-skills">Skills</a>
+            <a class="w-56 py-2 text-white bg-[#595BA5]/80 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#experience" data-i18n="nav-experience">Experience</a>
+            <a class="w-56 py-2 text-white bg-[#595BA5]/90 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#courses-projects" data-i18n="nav-courses">Courses &amp; Projects</a>
+            <a class="w-56 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#quote" data-i18n="nav-quote">Request a Quote</a>
+            <!-- Hidden until real testimonials are added (also remove "hidden" from the #testimonials section):
+            <a class="w-56 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#testimonials" data-i18n="nav-testimonials">What People Say</a> -->
         </div>
     </div>
 
@@ -89,6 +91,59 @@
                 <i class="fas fa-file-download"></i>
                 <span data-i18n="download-cv">Download CV</span>
             </a>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="services" style="max-width: 900px;">
+        <h2 class="card-text text-2xl font-bold mb-2 text-[#132144]" data-i18n="services-title">Services</h2>
+        <p class="card-text text-gray-600 mb-6" data-i18n="services-sub">What I can do for your business</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+                <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-file-excel"></i></div>
+                <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-excel-title"></h3>
+                <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-excel-desc"></p>
+                <a class="hire-btn self-start bg-[#A64641] text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-[#595BA5] transition-colors shadow-md"
+                   data-service="excel" href="https://wa.me/201146433483" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp mr-1"></i> <span data-i18n="btn-hire">Hire me</span>
+                </a>
+            </div>
+            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+                <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-chart-bar"></i></div>
+                <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-powerbi-title"></h3>
+                <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-powerbi-desc"></p>
+                <a class="hire-btn self-start bg-[#A64641] text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-[#595BA5] transition-colors shadow-md"
+                   data-service="powerbi" href="https://wa.me/201146433483" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp mr-1"></i> <span data-i18n="btn-hire">Hire me</span>
+                </a>
+            </div>
+            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+                <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-broom"></i></div>
+                <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-cleaning-title"></h3>
+                <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-cleaning-desc"></p>
+                <a class="hire-btn self-start bg-[#A64641] text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-[#595BA5] transition-colors shadow-md"
+                   data-service="cleaning" href="https://wa.me/201146433483" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp mr-1"></i> <span data-i18n="btn-hire">Hire me</span>
+                </a>
+            </div>
+            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+                <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-database"></i></div>
+                <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-sql-title"></h3>
+                <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-sql-desc"></p>
+                <a class="hire-btn self-start bg-[#A64641] text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-[#595BA5] transition-colors shadow-md"
+                   data-service="sql" href="https://wa.me/201146433483" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp mr-1"></i> <span data-i18n="btn-hire">Hire me</span>
+                </a>
+            </div>
+            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+                <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-robot"></i></div>
+                <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-python-title"></h3>
+                <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-python-desc"></p>
+                <a class="hire-btn self-start bg-[#A64641] text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-[#595BA5] transition-colors shadow-md"
+                   data-service="python" href="https://wa.me/201146433483" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp mr-1"></i> <span data-i18n="btn-hire">Hire me</span>
+                </a>
+            </div>
         </div>
     </div>
 
@@ -148,6 +203,35 @@
 
                 <div class="experience-card flex flex-col md:flex-row items-center gap-6 p-6 transition-all duration-500">
                     <div class="w-40 h-40 flex-shrink-0">
+                        <img alt="P Zone" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/pzone.png" loading="lazy"/>
+                    </div>
+                    <div class="text-left flex-1">
+                        <h2 class="card-text text-xl font-bold text-[#132144] mb-2" data-i18n="exp5-title">Data Analysis | P Zone</h2>
+                        <ul class="card-text text-[#132144] space-y-2 border-l-2 border-[#A64641] pl-4">
+                            <li data-i18n="exp5-li1">• Responsible for data entry and analysis in the Cost Control department.</li>
+                            <li data-i18n="exp5-li2">• Ensured accurate recording of financial data to support budgeting and cost efficiency.</li>
+                            <li data-i18n="exp5-li3">• Assisted in financial reporting and reconciliation tasks.</li>
+                            <li data-i18n="exp5-li4">• Matched expected costs with actual costs to identify variances and their causes.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="experience-card flex flex-col md:flex-row items-center gap-6 p-6 transition-all duration-500 hidden">
+                    <div class="w-40 h-40 flex-shrink-0">
+                        <img alt="Accountant" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/accountant.png" loading="lazy"/>
+                    </div>
+                    <div class="text-left flex-1">
+                        <h2 class="card-text text-xl font-bold text-[#132144] mb-2" data-i18n="exp4-title">Accountant | Accounting Office</h2>
+                        <ul class="card-text text-[#132144] space-y-2 border-l-2 border-[#A64641] pl-4">
+                            <li data-i18n="exp4-li1">• Managed sales and purchase invoices for accurate financial records.</li>
+                            <li data-i18n="exp4-li2">• Handled journal entries and general ledger to track transactions.</li>
+                            <li data-i18n="exp4-li3">• Prepared and reviewed trial balances to ensure financial accuracy.</li>
+                            <li data-i18n="exp4-li4">• Assisted in financial reporting and reconciliation tasks.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card flex flex-col md:flex-row items-center gap-6 p-6 transition-all duration-500 hidden">
+                    <div class="w-40 h-40 flex-shrink-0">
                         <img alt="Alfascan" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/alfascan.png" loading="lazy"/>
                     </div>
                     <div class="text-left flex-1">
@@ -157,19 +241,6 @@
                             <li data-i18n="exp1-li2">• Managed customer inquiries and provided solutions in a timely manner.</li>
                             <li data-i18n="exp1-li3">• Maintained accurate records of customer interactions using internal databases.</li>
                             <li data-i18n="exp1-li4">• Conducted data analysis to identify trends and improve service processes.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="experience-card flex flex-col md:flex-row items-center gap-6 p-6 transition-all duration-500 hidden">
-                    <div class="w-40 h-40 flex-shrink-0">
-                        <img alt="Drawing" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/drawing.jpg" loading="lazy"/>
-                    </div>
-                    <div class="text-left flex-1">
-                        <h2 class="card-text text-xl font-bold text-[#132144] mb-2" data-i18n="exp2-title">Illustrator | Drawing</h2>
-                        <ul class="card-text text-[#132144] space-y-2 border-l-2 border-[#A64641] pl-4">
-                            <li data-i18n="exp2-li1">• Created custom portraits for clients.</li>
-                            <li data-i18n="exp2-li2">• Used Adobe Premiere for video editing.</li>
                         </ul>
                     </div>
                 </div>
@@ -189,33 +260,17 @@
 
                 <div class="experience-card flex flex-col md:flex-row items-center gap-6 p-6 transition-all duration-500 hidden">
                     <div class="w-40 h-40 flex-shrink-0">
-                        <img alt="Accountant" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/accountant.png" loading="lazy"/>
+                        <img alt="Drawing" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/drawing.jpg" loading="lazy"/>
                     </div>
                     <div class="text-left flex-1">
-                        <h2 class="card-text text-xl font-bold text-[#132144] mb-2" data-i18n="exp4-title">Accountant | Accounting Office</h2>
+                        <h2 class="card-text text-xl font-bold text-[#132144] mb-2" data-i18n="exp2-title">Illustrator | Drawing</h2>
                         <ul class="card-text text-[#132144] space-y-2 border-l-2 border-[#A64641] pl-4">
-                            <li data-i18n="exp4-li1">• Managed sales and purchase invoices for accurate financial records.</li>
-                            <li data-i18n="exp4-li2">• Handled journal entries and general ledger to track transactions.</li>
-                            <li data-i18n="exp4-li3">• Prepared and reviewed trial balances to ensure financial accuracy.</li>
-                            <li data-i18n="exp4-li4">• Assisted in financial reporting and reconciliation tasks.</li>
+                            <li data-i18n="exp2-li1">• Created custom portraits for clients.</li>
+                            <li data-i18n="exp2-li2">• Used Adobe Premiere for video editing.</li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="experience-card flex flex-col md:flex-row items-center gap-6 p-6 transition-all duration-500 hidden">
-                    <div class="w-40 h-40 flex-shrink-0">
-                        <img alt="P Zone" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/pzone.png" loading="lazy"/>
-                    </div>
-                    <div class="text-left flex-1">
-                        <h2 class="card-text text-xl font-bold text-[#132144] mb-2" data-i18n="exp5-title">Data Analysis | P Zone</h2>
-                        <ul class="card-text text-[#132144] space-y-2 border-l-2 border-[#A64641] pl-4">
-                            <li data-i18n="exp5-li1">• Responsible for data entry and analysis in the Cost Control department.</li>
-                            <li data-i18n="exp5-li2">• Ensured accurate recording of financial data to support budgeting and cost efficiency.</li>
-                            <li data-i18n="exp5-li3">• Assisted in financial reporting and reconciliation tasks.</li>
-                            <li data-i18n="exp5-li4">• Matched expected costs with actual costs to identify variances and their causes.</li>
-                        </ul>
-                    </div>
-                </div>
 
             </div>
 
@@ -248,36 +303,34 @@
         </div>
     </div>
 
-    <!-- Rate & Feedback Section -->
-    <div class="glass-card container mx-auto p-4 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="rate-feedback" style="max-width: 900px;">
-        <h3 class="card-text text-2xl font-bold mb-6 text-[#132144]" data-i18n="feedback-title">Rate &amp; Feedback</h3>
-        <form action="https://formspree.io/f/mjgeyqaj" method="POST" class="space-y-4">
-            <div class="flex flex-col items-center space-y-2">
-                <p class="card-text text-[#132144] font-semibold" data-i18n="rate-label">Your Rating</p>
-                <div class="star-rating flex space-x-2 text-2xl">
-                    <input type="hidden" name="stars" id="stars-value" value="0">
-                    <i class="far fa-star cursor-pointer text-black transition-colors" onclick="setRating(1)"></i>
-                    <i class="far fa-star cursor-pointer text-black transition-colors" onclick="setRating(2)"></i>
-                    <i class="far fa-star cursor-pointer text-black transition-colors" onclick="setRating(3)"></i>
-                    <i class="far fa-star cursor-pointer text-black transition-colors" onclick="setRating(4)"></i>
-                    <i class="far fa-star cursor-pointer text-black transition-colors" onclick="setRating(5)"></i>
-                </div>
-            </div>
-            <textarea name="comment"
-                      class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700"
-                      rows="3"
-                      placeholder="Write your opinion..."
-                      data-i18n="comment-placeholder"></textarea>
+    <!-- Request a Quote Section -->
+    <div class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="quote" style="max-width: 900px;">
+        <h2 class="card-text text-2xl font-bold mb-2 text-[#132144]" data-i18n="quote-title">Request a Quote</h2>
+        <p class="card-text text-gray-600 mb-6" data-i18n="quote-sub">Tell me about your project and I'll get back to you.</p>
+        <form action="https://formspree.io/f/mjgeyqaj" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="hidden" name="_subject" value="New quote request - Portfolio">
+            <input type="text" name="name" required class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700" placeholder="Your name" data-i18n="ph-name">
+            <input type="text" name="contact" required class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700" placeholder="Email or WhatsApp number" data-i18n="ph-contact">
+            <select name="service" required class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700 md:col-span-2">
+                <option value="" disabled selected data-i18n="ph-service">Choose a service</option>
+                <option value="Excel Dashboards &amp; Automation" data-i18n="svc-excel-title"></option>
+                <option value="Power BI Reports" data-i18n="svc-powerbi-title"></option>
+                <option value="Data Cleaning &amp; Preparation" data-i18n="svc-cleaning-title"></option>
+                <option value="SQL Database Design" data-i18n="svc-sql-title"></option>
+                <option value="Python Automation" data-i18n="svc-python-title"></option>
+                <option value="Other" data-i18n="svc-other">Other</option>
+            </select>
+            <textarea name="message" required rows="4" class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700 md:col-span-2"
+                      placeholder="Describe your project: what data you have and what you need..." data-i18n="ph-message"></textarea>
             <button type="submit"
-                    class="w-full bg-[#A64641] text-white py-2 rounded-lg hover:bg-[#595BA5] transition-colors duration-300 font-bold shadow-md hover:shadow-lg transform active:scale-95"
-                    data-i18n="btn-send">
-                Send Feedback
-            </button>
+                    class="md:col-span-2 w-full bg-[#A64641] text-white py-3 rounded-lg hover:bg-[#595BA5] transition-colors duration-300 font-bold shadow-md hover:shadow-lg transform active:scale-95"
+                    data-i18n="btn-send">Send Request</button>
         </form>
     </div>
 
-    <!-- Testimonials Section -->
-    <div class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="testimonials" style="max-width: 900px;">
+    <!-- Testimonials Section: HIDDEN until real testimonials are added.
+         To show it: remove the word "hidden" below and un-comment the nav link at the top. -->
+    <div hidden class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="testimonials" style="max-width: 900px;">
         <h2 class="card-text text-2xl font-bold mb-8 text-[#132144]" data-i18n="testimonials-title">What People Say</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
@@ -345,7 +398,7 @@
         const T = {
             en: {
                 'nav-profile': 'Profile', 'nav-skills': 'Skills', 'nav-experience': 'Experience',
-                'nav-courses': 'Courses & Projects', 'nav-feedback': 'Rate & Feedback',
+                'nav-courses': 'Courses & Projects', 
                 'job-title': 'Data Analysis',
                 'bio': 'Financial Data Analyst | Faculty of Commerce – Statistics Department (2019). Skilled in Python, Power BI and Excel.',
                 'university': 'Helwan University | Faculty of Commerce',
@@ -372,9 +425,26 @@
                 'exp5-li2': '• Ensured accurate recording of financial data to support budgeting and cost efficiency.',
                 'exp5-li3': '• Assisted in financial reporting and reconciliation tasks.',
                 'exp5-li4': '• Matched expected costs with actual costs to identify variances and their causes.',
-                'courses-title': 'Courses & Projects', 'feedback-title': 'Rate & Feedback',
-                'rate-label': 'Your Rating', 'comment-placeholder': 'Write your opinion...',
-                'btn-send': 'Send Feedback', 'total-visits': 'Total Visits',
+                'courses-title': 'Courses & Projects',
+                'total-visits': 'Total Visits',
+                'nav-services': 'Services', 'nav-quote': 'Request a Quote',
+                'services-title': 'Services', 'services-sub': 'What I can do for your business',
+                'svc-excel-title': 'Excel Dashboards & Automation',
+                'svc-excel-desc': 'Interactive Excel dashboards, smart templates and VBA macros that turn manual work into one click.',
+                'svc-powerbi-title': 'Power BI Reports',
+                'svc-powerbi-desc': 'Clear, interactive Power BI dashboards with data modeling and DAX, built around the decisions you need to make.',
+                'svc-cleaning-title': 'Data Cleaning & Preparation',
+                'svc-cleaning-desc': 'Messy, duplicated or scattered data cleaned, merged and made ready for analysis.',
+                'svc-sql-title': 'SQL Database Design',
+                'svc-sql-desc': 'Relational MySQL databases designed around your workflow, with an ERD and ready-to-run SQL.',
+                'svc-python-title': 'Python Automation',
+                'svc-python-desc': 'Python scripts and desktop tools that automate repetitive data tasks, from Excel to databases.',
+                'svc-other': 'Other', 'btn-hire': 'Hire me',
+                'wa-msg': "Hi Ahmed, I'm interested in your {service} service.",
+                'quote-title': 'Request a Quote', 'quote-sub': "Tell me about your project and I'll get back to you.",
+                'ph-name': 'Your name', 'ph-contact': 'Email or WhatsApp number', 'ph-service': 'Choose a service',
+                'ph-message': 'Describe your project: what data you have and what you need...',
+                'btn-send': 'Send Request',
                 'nav-testimonials': 'What People Say', 'testimonials-title': 'What People Say',
                 't1-name': 'Mohamed A.', 't1-role': 'Manager, P Zone',
                 't1-quote': '"Ahmed delivers accurate data analysis and always meets deadlines. Very professional."',
@@ -385,7 +455,7 @@
             },
             ar: {
                 'nav-profile': 'الملف الشخصي', 'nav-skills': 'المهارات', 'nav-experience': 'الخبرات',
-                'nav-courses': 'الدورات والمشاريع', 'nav-feedback': 'التقييم والملاحظات',
+                'nav-courses': 'الدورات والمشاريع', 
                 'job-title': 'تحليل البيانات',
                 'bio': 'محلل بيانات مالي | كلية التجارة – قسم الإحصاء (2019). خبرة في Python وPower BI وExcel.',
                 'university': 'جامعة حلوان | كلية التجارة',
@@ -412,9 +482,26 @@
                 'exp5-li2': '• ضمان التسجيل الدقيق للبيانات المالية لدعم الميزانية وكفاءة التكاليف.',
                 'exp5-li3': '• المساعدة في إعداد التقارير المالية والمطابقة.',
                 'exp5-li4': '• مقارنة التكاليف المتوقعة بالفعلية لتحديد الفروقات وأسبابها.',
-                'courses-title': 'الدورات والمشاريع', 'feedback-title': 'التقييم والملاحظات',
-                'rate-label': 'تقييمك', 'comment-placeholder': 'اكتب رأيك...',
-                'btn-send': 'إرسال التعليق', 'total-visits': 'إجمالي الزيارات',
+                'courses-title': 'الدورات والمشاريع',
+                'total-visits': 'إجمالي الزيارات',
+                'nav-services': 'الخدمات', 'nav-quote': 'اطلب عرض سعر',
+                'services-title': 'الخدمات', 'services-sub': 'ما يمكنني تقديمه لعملك',
+                'svc-excel-title': 'لوحات Excel والأتمتة',
+                'svc-excel-desc': 'لوحات Excel تفاعلية وقوالب ذكية وماكرو VBA تحوّل العمل اليدوي إلى ضغطة زر.',
+                'svc-powerbi-title': 'تقارير Power BI',
+                'svc-powerbi-desc': 'تقارير Power BI تفاعلية وواضحة مع نمذجة بيانات وDAX، مبنية حول القرارات التي تحتاج اتخاذها.',
+                'svc-cleaning-title': 'تنظيف وتجهيز البيانات',
+                'svc-cleaning-desc': 'تنظيف البيانات غير المرتبة أو المكررة أو المتفرقة ودمجها وتجهيزها للتحليل.',
+                'svc-sql-title': 'تصميم قواعد بيانات SQL',
+                'svc-sql-desc': 'تصميم قواعد بيانات MySQL علائقية تناسب طريقة عملك، مع مخطط ERD وأكواد SQL جاهزة.',
+                'svc-python-title': 'أتمتة Python',
+                'svc-python-desc': 'سكريبتات وبرامج Python تؤتمت مهام البيانات المتكررة، من Excel إلى قواعد البيانات.',
+                'svc-other': 'أخرى', 'btn-hire': 'اطلب الخدمة',
+                'wa-msg': 'مرحباً أحمد، أنا مهتم بخدمة {service}.',
+                'quote-title': 'اطلب عرض سعر', 'quote-sub': 'أخبرني عن مشروعك وسأتواصل معك.',
+                'ph-name': 'اسمك', 'ph-contact': 'البريد الإلكتروني أو رقم واتساب', 'ph-service': 'اختر الخدمة',
+                'ph-message': 'صف مشروعك: ما البيانات المتوفرة لديك وما الذي تحتاجه...',
+                'btn-send': 'إرسال الطلب',
                 'nav-testimonials': 'آراء الناس', 'testimonials-title': 'آراء الناس',
                 't1-name': 'محمد أ.', 't1-role': 'مدير، P Zone',
                 't1-quote': '"أحمد يقدم تحليل بيانات دقيق ويلتزم دائماً بالمواعيد. محترف جداً."',
@@ -429,36 +516,42 @@
         function toggleLanguage() {
             currentLang = currentLang === 'en' ? 'ar' : 'en';
             applyLanguage(T, currentLang);
+            updateHireLinks();
+        }
+
+        // ── HIRE ME (WhatsApp with a ready message) ────────────────
+        function updateHireLinks() {
+            document.querySelectorAll('.hire-btn').forEach(a => {
+                const service = T[currentLang]['svc-' + a.dataset.service + '-title'];
+                const msg = T[currentLang]['wa-msg'].replace('{service}', service);
+                a.href = 'https://wa.me/201146433483?text=' + encodeURIComponent(msg);
+            });
         }
 
         // ── VISITOR COUNTER ────────────────────────────────────────
+        // New counter (the old one is also hit by a copied version of this site).
+        // PREVIOUS_VISITS = the real total from the old counter, so counting continues from it.
+        const COUNTER_URL = 'https://api.counterapi.dev/v1/ahmed_salah_portfolio/visits/up';
+        const PREVIOUS_VISITS = 1452;
+
         async function getRealVisits() {
             const el = document.getElementById('visitor-count');
             try {
-                const res = await fetch('https://api.counterapi.dev/v1/ahmed_salah_da/total_visits/up');
+                const res = await fetch(COUNTER_URL);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
-                const total = data.count;
+                if (typeof data.count !== 'number') throw new Error('Bad response');
+                const total = data.count + PREVIOUS_VISITS;
                 let start = 0;
                 const timer = setInterval(() => {
                     start += Math.ceil(total / 50);
-                    if (start >= total) { el.innerText = total.toLocaleString(); clearInterval(timer); }
-                    else el.innerText = start.toLocaleString();
+                    if (start >= total) { el.innerText = total.toLocaleString('en-US'); clearInterval(timer); }
+                    else el.innerText = start.toLocaleString('en-US');
                 }, 20);
             } catch (e) {
                 console.log('Counter Error:', e);
-                el.innerText = '1,452';
+                el.innerText = '—';
             }
-        }
-
-        // ── STAR RATING ────────────────────────────────────────────
-        function setRating(n) {
-            document.getElementById('stars-value').value = n;
-            document.querySelectorAll('.star-rating i').forEach((s, i) => {
-                s.classList.toggle('fas', i < n);
-                s.classList.toggle('far', i >= n);
-                s.classList.toggle('text-yellow-400', i < n);
-                s.classList.toggle('text-black', i >= n);
-            });
         }
 
         // ── EXPERIENCE SLIDER ──────────────────────────────────────
@@ -518,6 +611,7 @@
         // ── INIT ───────────────────────────────────────────────────
         window.addEventListener('DOMContentLoaded', () => {
             applyLanguage(T, currentLang);
+            updateHireLinks();
             getRealVisits();
             updateDisplay();
             revealOnScroll();

@@ -32,7 +32,7 @@ function applyLanguage(T, lang) {
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (!t || !t[key]) return;
-        if (el.tagName === 'TEXTAREA') el.placeholder = t[key];
+        if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') el.placeholder = t[key];
         else el.textContent = t[key];
     });
 
