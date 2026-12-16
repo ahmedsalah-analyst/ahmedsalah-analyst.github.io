@@ -145,6 +145,15 @@
                     <i class="fab fa-whatsapp me-1"></i> <span data-i18n="btn-hire">Hire me</span>
                 </a>
             </div>
+            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+                <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-lightbulb"></i></div>
+                <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-other-title"></h3>
+                <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-other-desc"></p>
+                <a class="hire-btn self-start bg-[#A64641] text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-[#595BA5] transition-colors shadow-md"
+                   data-service="other" href="https://wa.me/201146433483" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp me-1"></i> <span data-i18n="btn-hire">Hire me</span>
+                </a>
+            </div>
         </div>
     </div>
 
@@ -440,8 +449,11 @@
                 'svc-sql-desc': 'Relational MySQL databases designed around your workflow, with an ERD and ready-to-run SQL.',
                 'svc-python-title': 'Python Automation',
                 'svc-python-desc': 'Python scripts and desktop tools that automate repetitive data tasks, from Excel to databases.',
+                'svc-other-title': 'Have something else in mind?',
+                'svc-other-desc': 'Financial and accounting reports, data entry and conversion (from PDF or paper to Excel), Google Sheets, or Excel and Power BI training. Tell me what you need, whatever it is.',
                 'svc-other': 'Other', 'btn-hire': 'Hire me',
                 'wa-msg': "Hi Ahmed, I'm interested in your {service} service.",
+                'wa-msg-other': "Hi Ahmed, I have a request that isn't in your services list:",
                 'quote-title': 'Request a Quote', 'quote-sub': "Tell me about your project and I'll get back to you.",
                 'ph-name': 'Your name', 'ph-contact': 'Email or WhatsApp number', 'ph-service': 'Choose a service',
                 'ph-message': 'Describe your project: what data you have and what you need...',
@@ -497,8 +509,11 @@
                 'svc-sql-desc': 'تصميم قواعد بيانات MySQL علائقية تناسب طريقة عملك، مع مخطط ERD وأكواد SQL جاهزة.',
                 'svc-python-title': 'أتمتة Python',
                 'svc-python-desc': 'سكريبتات وبرامج Python تؤتمت مهام البيانات المتكررة، من Excel إلى قواعد البيانات.',
+                'svc-other-title': 'عندك طلب مختلف؟',
+                'svc-other-desc': 'تقارير مالية ومحاسبية، وتحويل وإدخال البيانات (من PDF أو الورق إلى Excel)، و Google Sheets، والتدريب على Excel و Power BI. أخبرني بما تحتاجه، أياً كان.',
                 'svc-other': 'أخرى', 'btn-hire': 'اطلب الخدمة',
                 'wa-msg': 'مرحباً أحمد، أنا مهتم بخدمة {service}.',
+                'wa-msg-other': 'مرحباً أحمد، لدي طلب غير موجود في قائمة خدماتك:',
                 'quote-title': 'اطلب عرض سعر', 'quote-sub': 'أخبرني عن مشروعك وسأتواصل معك.',
                 'ph-name': 'اسمك', 'ph-contact': 'البريد الإلكتروني أو رقم واتساب', 'ph-service': 'اختر الخدمة',
                 'ph-message': 'صف مشروعك: ما البيانات المتوفرة لديك وما الذي تحتاجه...',
@@ -523,8 +538,9 @@
         // ── HIRE ME (WhatsApp with a ready message) ────────────────
         function updateHireLinks() {
             document.querySelectorAll('.hire-btn').forEach(a => {
-                const service = T[currentLang]['svc-' + a.dataset.service + '-title'];
-                const msg = T[currentLang]['wa-msg'].replace('{service}', service);
+                const t = T[currentLang];
+                const service = t['svc-' + a.dataset.service + '-title'];
+                const msg = t['wa-msg-' + a.dataset.service] || t['wa-msg'].replace('{service}', service);
                 a.href = 'https://wa.me/201146433483?text=' + encodeURIComponent(msg);
             });
         }
