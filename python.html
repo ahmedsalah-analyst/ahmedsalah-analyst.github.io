@@ -54,7 +54,7 @@
 
         <section class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-5xl">
 
-            <!-- Project 1 (screenshot: py/1.png or .jpg) -->
+            <!-- Project 1: Lawh (screenshot: py/1.png, installer: py/Lawh-Setup-1.0.0.exe) -->
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20" data-project="1">
                 <div class="project-thumb w-full h-48 bg-gradient-to-br from-[#132144] to-[#595BA5] flex items-center justify-center">
                     <i class="fas fa-database text-6xl text-white/80"></i>
@@ -64,6 +64,10 @@
                        href="#" target="_blank" rel="noopener">
                         <i class="fab fa-github me-2"></i> <span data-i18n="btn-github">View on GitHub</span>
                     </a>
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="py/Lawh-Setup-1.0.0.exe" download>
+                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-download-app">Download App</span>
+                    </a>
                 </div>
                 <div class="p-6">
                     <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj1-title"></h2>
@@ -71,8 +75,8 @@
                     <div class="flex flex-wrap gap-2">
                         <span class="tag text-[10px] bg-blue-100 text-blue-800 px-2 py-1 rounded font-bold uppercase">Python</span>
                         <span class="tag text-[10px] bg-orange-100 text-orange-800 px-2 py-1 rounded font-bold uppercase">MySQL</span>
-                        <span class="tag text-[10px] bg-purple-100 text-purple-800 px-2 py-1 rounded font-bold uppercase">pandas</span>
-                        <span class="tag text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded font-bold uppercase">Tkinter</span>
+                        <span class="tag text-[10px] bg-purple-100 text-purple-800 px-2 py-1 rounded font-bold uppercase">PyMySQL</span>
+                        <span class="tag text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded font-bold uppercase">pywebview</span>
                         <span class="tag text-[10px] bg-yellow-100 text-yellow-800 px-2 py-1 rounded font-bold uppercase">Excel</span>
                     </div>
                 </div>
@@ -168,8 +172,9 @@
                 'back-btn': 'Back', 'page-title': 'Python Projects',
                 'github-note': 'All projects are available on GitHub',
                 'btn-github': 'View on GitHub',
-                'proj1-title': 'MySQL Data Manager',
-                'proj1-desc': 'A desktop tool to browse, search and edit MySQL tables, run SQL queries, and move data between Excel and the database in one click.',
+                'btn-download-app': 'Download App',
+                'proj1-title': 'Lawh: MySQL Manager',
+                'proj1-desc': 'A Windows app with a full Arabic interface for non-programmers: browse, search and edit MySQL tables safely with undo, import Excel files with a preview, export to Excel or CSV, and run SQL with a warning before risky commands.',
                 'proj2-title': 'Cost Control Pipeline',
                 'proj2-desc': 'Users log in securely and upload Excel sheets into a MySQL cost database, which feeds a Power BI cost report.',
                 'proj3-title': 'Excel Invoice Consolidator',
@@ -181,8 +186,9 @@
                 'back-btn': 'رجوع', 'page-title': 'مشاريع Python',
                 'github-note': 'جميع المشاريع متاحة على GitHub',
                 'btn-github': 'عرض على GitHub',
-                'proj1-title': 'مدير بيانات MySQL',
-                'proj1-desc': 'برنامج سطح مكتب لتصفح جداول MySQL والبحث فيها وتعديلها، وتشغيل استعلامات SQL، ونقل البيانات بين Excel وقاعدة البيانات بضغطة واحدة.',
+                'btn-download-app': 'تحميل البرنامج',
+                'proj1-title': 'لوح: مدير MySQL',
+                'proj1-desc': 'برنامج Windows بواجهة عربية بالكامل لغير المبرمجين: تصفح جداول MySQL والبحث فيها وتعديلها بأمان مع إمكانية التراجع، واستيراد ملفات Excel بمعاينة، والتصدير إلى Excel أو CSV، ومحرر SQL يحذّر قبل الأوامر الخطرة.',
                 'proj2-title': 'نظام مراقبة التكاليف',
                 'proj2-desc': 'يسجّل المستخدمون الدخول بأمان ويرفعون شيتات Excel إلى قاعدة بيانات تكاليف MySQL، والتي تغذي تقرير تكاليف في Power BI.',
                 'proj3-title': 'دمج فواتير Excel',
@@ -196,11 +202,15 @@
         // Put each project's GitHub repo link here when it is uploaded.
         // A card shows its "View on GitHub" button only when its link is filled in.
         const REPOS = {
-            1: '',  // MySQL Data Manager
+            1: 'https://github.com/ahmedsalah-analyst/lawh',  // Lawh (MySQL Manager)
             2: '',  // Cost Control Pipeline
             3: '',  // Excel Invoice Consolidator
             4: '',  // Shift Schedule Generator
         };
+
+        if (Object.values(REPOS).every(Boolean)) {
+            document.getElementById('github-note').classList.remove('hidden');
+        }
 
         document.querySelectorAll('[data-project]').forEach(card => {
             const n = card.dataset.project;
@@ -208,7 +218,8 @@
             // GitHub button
             if (REPOS[n]) {
                 card.querySelector('.repo-link').href = REPOS[n];
-                document.getElementById('github-note').classList.remove('hidden');
+            } else if (card.querySelectorAll('.overlay a').length > 1) {
+                card.querySelector('.repo-link').remove();   // keep the other buttons
             } else {
                 card.querySelector('.overlay').remove();
             }
@@ -221,7 +232,7 @@
                 const img = new Image();
                 img.onload = () => {
                     img.alt = T.en['proj' + n + '-title'];
-                    img.className = 'w-full h-48 object-cover';
+                    img.className = 'w-full h-48 object-cover object-top';
                     thumb.replaceWith(img);
                 };
                 img.onerror = () => tryNext(i + 1);
