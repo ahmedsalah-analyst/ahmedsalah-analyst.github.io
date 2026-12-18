@@ -110,7 +110,7 @@
                 </div>
             </div>
 
-            <!-- Project 3 (screenshot: py/3.png or .jpg) -->
+            <!-- Project 3: Excel Invoice Merger (screenshot: py/3.png, live demo on Streamlit) -->
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20" data-project="3">
                 <div class="project-thumb w-full h-48 bg-gradient-to-br from-[#74B3AB] to-[#132144] flex items-center justify-center">
                     <i class="fas fa-file-invoice text-6xl text-white/80"></i>
@@ -120,6 +120,10 @@
                        href="#" target="_blank" rel="noopener">
                         <i class="fab fa-github me-2"></i> <span data-i18n="btn-github">View on GitHub</span>
                     </a>
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="https://excel-invoice-merger.streamlit.app/" target="_blank" rel="noopener">
+                        <i class="fas fa-play me-2"></i> <span data-i18n="btn-demo">Live Demo</span>
+                    </a>
                 </div>
                 <div class="p-6">
                     <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj3-title"></h2>
@@ -128,7 +132,8 @@
                         <span class="tag text-[10px] bg-blue-100 text-blue-800 px-2 py-1 rounded font-bold uppercase">Python</span>
                         <span class="tag text-[10px] bg-orange-100 text-orange-800 px-2 py-1 rounded font-bold uppercase">pandas</span>
                         <span class="tag text-[10px] bg-purple-100 text-purple-800 px-2 py-1 rounded font-bold uppercase">openpyxl</span>
-                        <span class="tag text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded font-bold uppercase">ETL</span>
+                        <span class="tag text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded font-bold uppercase">rapidfuzz</span>
+                        <span class="tag text-[10px] bg-yellow-100 text-yellow-800 px-2 py-1 rounded font-bold uppercase">Streamlit</span>
                     </div>
                 </div>
             </div>
@@ -181,8 +186,9 @@
                 'proj1-desc': 'A Windows app with a full Arabic interface for non-programmers: browse, search and edit MySQL tables safely with undo, import Excel files with a preview, export to Excel or CSV, and run SQL with a warning before risky commands.',
                 'proj2-title': 'Rasid: Company Data System',
                 'proj2-desc': "A web system that lets a company's staff add and edit data in MySQL or MariaDB safely: Excel uploads with every value checked, a log of every change with undo, per-user permissions, and Power BI reports in the same place. Works on computers and phones, and installs on Windows in a few simple steps.",
-                'proj3-title': 'Excel Invoice Consolidator',
-                'proj3-desc': 'Reads every invoice workbook and sheet in a folder, extracts headers and line items, cleans numbers and dates, and outputs one analysis-ready table.',
+                'btn-demo': 'Live Demo',
+                'proj3-title': 'Excel Invoice Merger',
+                'proj3-desc': 'Merges hundreds of scattered invoice sheets into one clean table: 5,388 items from 219 invoices in about 5 seconds. Finds fields by their labels, cleans numbers and dates, reports every problem, and works with any layout through a settings file. Comes with an analysis dashboard.',
                 'proj4-title': 'Shift Schedule Generator',
                 'proj4-desc': 'Builds the weekly shift schedule from an Excel roster: honours staff requests first, respects the capacity of each shift, and exports the result to Excel.',
             },
@@ -195,8 +201,9 @@
                 'proj1-desc': 'برنامج Windows بواجهة عربية بالكامل لغير المبرمجين: تصفح جداول MySQL والبحث فيها وتعديلها بأمان مع إمكانية التراجع، واستيراد ملفات Excel بمعاينة، والتصدير إلى Excel أو CSV، ومحرر SQL يحذّر قبل الأوامر الخطرة.',
                 'proj2-title': 'راصد: نظام إدارة بيانات الشركة',
                 'proj2-desc': 'نظام ويب يتيح لموظفي الشركة إضافة البيانات وتعديلها في MySQL أو MariaDB بأمان: رفع ملفات Excel مع التحقق من كل قيمة، وسجل لكل تغيير مع إمكانية التراجع، وصلاحيات لكل مستخدم، وتقارير Power BI في نفس المكان. يعمل على الكمبيوتر والموبايل، ويُثبَّت على Windows بخطوات بسيطة.',
+                'btn-demo': 'جرّب الأداة',
                 'proj3-title': 'دمج فواتير Excel',
-                'proj3-desc': 'يقرأ كل ملفات وشيتات الفواتير في فولدر، ويستخرج البيانات الرئيسية والبنود، وينظّف الأرقام والتواريخ، ويخرج جدولاً واحداً جاهزاً للتحليل.',
+                'proj3-desc': 'يجمع مئات شيتات الفواتير المتفرقة في جدول واحد نظيف: 5,388 بنداً من 219 فاتورة في حوالي 5 ثوانٍ. يتعرّف على الخانات من أسمائها، وينظّف الأرقام والتواريخ، ويسجّل كل مشكلة، ويعمل مع أي شكل للملفات عن طريق ملف إعدادات. ومعه داشبورد للتحليل.',
                 'proj4-title': 'مولّد جدول الورديات',
                 'proj4-desc': 'يبني جدول الورديات الأسبوعي من قائمة الموظفين في Excel: يراعي طلبات الموظفين أولاً، ويلتزم بسعة كل وردية، ويصدّر النتيجة إلى Excel.',
             }
@@ -208,7 +215,7 @@
         const REPOS = {
             1: 'https://github.com/ahmedsalah-analyst/lawh',  // Lawh (MySQL Manager)
             2: 'https://github.com/ahmedsalah-analyst/rasid',  // Rasid (company data system)
-            3: '',  // Excel Invoice Consolidator
+            3: 'https://github.com/ahmedsalah-analyst/excel-invoice-merger',  // Excel Invoice Merger
             4: '',  // Shift Schedule Generator
         };
 
