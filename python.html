@@ -138,7 +138,7 @@
                 </div>
             </div>
 
-            <!-- Project 4 (screenshot: py/4.png or .jpg) -->
+            <!-- Project 4: Shift Schedule Generator (screenshot: py/4.png, app: py/ShiftScheduler.exe) -->
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20" data-project="4">
                 <div class="project-thumb w-full h-48 bg-gradient-to-br from-[#595BA5] to-[#74B3AB] flex items-center justify-center">
                     <i class="fas fa-calendar-alt text-6xl text-white/80"></i>
@@ -148,14 +148,19 @@
                        href="#" target="_blank" rel="noopener">
                         <i class="fab fa-github me-2"></i> <span data-i18n="btn-github">View on GitHub</span>
                     </a>
+                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                       href="py/ShiftScheduler.exe" download>
+                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-download-app">Download App</span>
+                    </a>
                 </div>
                 <div class="p-6">
                     <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj4-title"></h2>
                     <p class="card-desc text-gray-600 text-sm mb-4" data-i18n="proj4-desc"></p>
                     <div class="flex flex-wrap gap-2">
                         <span class="tag text-[10px] bg-blue-100 text-blue-800 px-2 py-1 rounded font-bold uppercase">Python</span>
-                        <span class="tag text-[10px] bg-orange-100 text-orange-800 px-2 py-1 rounded font-bold uppercase">pandas</span>
-                        <span class="tag text-[10px] bg-purple-100 text-purple-800 px-2 py-1 rounded font-bold uppercase">Excel</span>
+                        <span class="tag text-[10px] bg-orange-100 text-orange-800 px-2 py-1 rounded font-bold uppercase">PySide6</span>
+                        <span class="tag text-[10px] bg-purple-100 text-purple-800 px-2 py-1 rounded font-bold uppercase">openpyxl</span>
+                        <span class="tag text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded font-bold uppercase">Excel</span>
                     </div>
                 </div>
             </div>
@@ -190,7 +195,7 @@
                 'proj3-title': 'Excel Invoice Merger',
                 'proj3-desc': 'Merges hundreds of scattered invoice sheets into one clean table: 5,388 items from 219 invoices in about 5 seconds. Finds fields by their labels, cleans numbers and dates, reports every problem, and works with any layout through a settings file. Comes with an analysis dashboard.',
                 'proj4-title': 'Shift Schedule Generator',
-                'proj4-desc': 'Builds the weekly shift schedule from an Excel roster: honours staff requests first, respects the capacity of each shift, and exports the result to Excel.',
+                'proj4-desc': "A desktop app that builds a whole team's weekly shift schedule in under a second: it meets the daily headcount of every shift for men and women, gives priority to the oldest request and explains why any request was refused, gives every employee a day off, and exports a formatted Excel file. Arabic and English.",
             },
             ar: {
                 'back-btn': 'رجوع', 'page-title': 'مشاريع Python',
@@ -205,7 +210,7 @@
                 'proj3-title': 'دمج فواتير Excel',
                 'proj3-desc': 'يجمع مئات شيتات الفواتير المتفرقة في جدول واحد نظيف: 5,388 بنداً من 219 فاتورة في حوالي 5 ثوانٍ. يتعرّف على الخانات من أسمائها، وينظّف الأرقام والتواريخ، ويسجّل كل مشكلة، ويعمل مع أي شكل للملفات عن طريق ملف إعدادات. ومعه داشبورد للتحليل.',
                 'proj4-title': 'مولّد جدول الورديات',
-                'proj4-desc': 'يبني جدول الورديات الأسبوعي من قائمة الموظفين في Excel: يراعي طلبات الموظفين أولاً، ويلتزم بسعة كل وردية، ويصدّر النتيجة إلى Excel.',
+                'proj4-desc': 'برنامج ديسكتوب يعمل جدول الورديات الأسبوعي لفريق كامل في أقل من ثانية: يلتزم بعدد كل وردية يومياً للذكور والإناث، ويعطي الأولوية للطلب الأقدم ويوضّح سبب رفض أي طلب، ويضمن يوم راحة لكل موظف، ويصدّر الجدول إلى ملف Excel منسّق. بالعربي والإنجليزي.',
             }
         };
 
@@ -216,7 +221,7 @@
             1: 'https://github.com/ahmedsalah-analyst/lawh',  // Lawh (MySQL Manager)
             2: 'https://github.com/ahmedsalah-analyst/rasid',  // Rasid (company data system)
             3: 'https://github.com/ahmedsalah-analyst/excel-invoice-merger',  // Excel Invoice Merger
-            4: '',  // Shift Schedule Generator
+            4: 'https://github.com/ahmedsalah-analyst/shift-schedule-generator',  // Shift Schedule Generator
         };
 
         if (Object.values(REPOS).every(Boolean)) {
