@@ -51,6 +51,7 @@
             <a class="w-56 py-2 text-white bg-[#595BA5]/80 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#experience" data-i18n="nav-experience">Experience</a>
             <a class="w-56 py-2 text-white bg-[#595BA5]/90 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#courses-projects" data-i18n="nav-courses">Courses &amp; Projects</a>
             <a class="w-56 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#quote" data-i18n="nav-quote">Request a Quote</a>
+            <a class="w-56 py-2 text-white bg-[#A64641]/90 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#review" data-i18n="nav-review">Rate My Work</a>
             <!-- Hidden until real testimonials are added (also remove "hidden" from the #testimonials section):
             <a class="w-56 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#testimonials" data-i18n="nav-testimonials">What People Say</a> -->
         </div>
@@ -338,6 +339,50 @@
         </form>
     </div>
 
+    <!-- Review Section: visitors rate their experience (sent to e-mail via Formspree, NOT published automatically).
+         Good reviews are added by hand to the Testimonials section below. -->
+    <div class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="review" style="max-width: 900px;">
+        <h2 class="card-text text-2xl font-bold mb-2 text-[#132144]" data-i18n="rv-title">Rate Your Experience</h2>
+        <p class="card-text text-gray-600 mb-6" data-i18n="rv-sub">Worked with me? Your opinion helps others decide.</p>
+        <form id="review-form" action="https://formspree.io/f/mjgeyqaj" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="hidden" name="_subject" value="New review - Portfolio">
+            <input type="hidden" name="form" value="review">
+            <input type="hidden" name="rating" id="review-rating" value="">
+            <input type="text" name="name" required class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700" placeholder="Your name" data-i18n="ph-name">
+            <input type="text" name="role" class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700" placeholder="Job title / company (optional)" data-i18n="rv-ph-role">
+            <select name="relationship" required class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700 md:col-span-2">
+                <option value="" disabled selected data-i18n="rv-ph-rel">How do you know me?</option>
+                <option value="Manager" data-i18n="rv-rel-manager">Manager</option>
+                <option value="Client" data-i18n="rv-rel-client">Client</option>
+                <option value="Colleague" data-i18n="rv-rel-colleague">Colleague</option>
+                <option value="Other" data-i18n="svc-other">Other</option>
+            </select>
+            <div class="md:col-span-2 flex items-center gap-3 flex-wrap">
+                <span class="card-text font-semibold text-[#132144]" data-i18n="rv-stars-label">Your rating:</span>
+                <div id="review-stars" class="flex gap-1 text-3xl">
+                    <button type="button" data-value="1" class="star text-gray-300 hover:scale-110 transition-transform" aria-label="1"><i class="fas fa-star"></i></button>
+                    <button type="button" data-value="2" class="star text-gray-300 hover:scale-110 transition-transform" aria-label="2"><i class="fas fa-star"></i></button>
+                    <button type="button" data-value="3" class="star text-gray-300 hover:scale-110 transition-transform" aria-label="3"><i class="fas fa-star"></i></button>
+                    <button type="button" data-value="4" class="star text-gray-300 hover:scale-110 transition-transform" aria-label="4"><i class="fas fa-star"></i></button>
+                    <button type="button" data-value="5" class="star text-gray-300 hover:scale-110 transition-transform" aria-label="5"><i class="fas fa-star"></i></button>
+                </div>
+            </div>
+            <textarea name="message" required rows="4" class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700 md:col-span-2"
+                      placeholder="Your opinion of working with me..." data-i18n="rv-ph-message"></textarea>
+            <label class="md:col-span-2 flex items-center gap-2 card-text text-sm text-gray-600 cursor-pointer">
+                <input type="checkbox" name="publish_consent" value="yes" class="w-4 h-4 accent-[#A64641]">
+                <span data-i18n="rv-consent">I agree that my review may be published on this site</span>
+            </label>
+            <p id="review-status" class="md:col-span-2 text-sm font-bold text-[#A64641] hidden"></p>
+            <button type="submit" id="review-btn"
+                    class="md:col-span-2 w-full bg-[#A64641] text-white py-3 rounded-lg hover:bg-[#595BA5] transition-colors duration-300 font-bold shadow-md hover:shadow-lg transform active:scale-95 disabled:opacity-60"
+                    data-i18n="rv-btn">Send Review</button>
+        </form>
+        <div id="review-thanks" class="hidden text-center py-8">
+            <div class="text-5xl text-green-500 mb-3"><i class="fas fa-check-circle"></i></div>
+            <p class="card-text text-xl font-bold text-[#132144]" data-i18n="rv-thanks">Thank you! Your review has reached me.</p>
+        </div>
+    </div>
     <!-- Testimonials Section: HIDDEN until real testimonials are added.
          To show it: remove the word "hidden" below and un-comment the nav link at the top. -->
     <div hidden class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="testimonials" style="max-width: 900px;">
@@ -458,6 +503,15 @@
                 'ph-name': 'Your name', 'ph-contact': 'Email or WhatsApp number', 'ph-service': 'Choose a service',
                 'ph-message': 'Describe your project: what data you have and what you need...',
                 'btn-send': 'Send Request',
+                'nav-review': 'Rate My Work',
+                'rv-title': 'Rate Your Experience', 'rv-sub': 'Worked with me? Your opinion helps others decide.',
+                'rv-ph-role': 'Job title / company (optional)', 'rv-ph-rel': 'How do you know me?',
+                'rv-rel-manager': 'Manager', 'rv-rel-client': 'Client', 'rv-rel-colleague': 'Colleague',
+                'rv-stars-label': 'Your rating:', 'rv-ph-message': 'Your opinion of working with me...',
+                'rv-consent': 'I agree that my review may be published on this site',
+                'rv-btn': 'Send Review', 'rv-thanks': 'Thank you! Your review has reached me.',
+                'rv-need-stars': 'Please choose a rating from 1 to 5 stars.',
+                'rv-error': "Sorry, the review wasn't sent. Please try again.",
                 'nav-testimonials': 'What People Say', 'testimonials-title': 'What People Say',
                 't1-name': 'Mohamed A.', 't1-role': 'Manager, P Zone',
                 't1-quote': '"Ahmed delivers accurate data analysis and always meets deadlines. Very professional."',
@@ -518,6 +572,15 @@
                 'ph-name': 'اسمك', 'ph-contact': 'البريد الإلكتروني أو رقم واتساب', 'ph-service': 'اختر الخدمة',
                 'ph-message': 'صف مشروعك: ما البيانات المتوفرة لديك وما الذي تحتاجه...',
                 'btn-send': 'إرسال الطلب',
+                'nav-review': 'قيّم تجربتك معي',
+                'rv-title': 'قيّم تجربتك معي', 'rv-sub': 'عملت معي؟ رأيك يساعد غيرك على اتخاذ القرار.',
+                'rv-ph-role': 'الوظيفة / الشركة (اختياري)', 'rv-ph-rel': 'ما علاقتك بي؟',
+                'rv-rel-manager': 'مدير', 'rv-rel-client': 'عميل', 'rv-rel-colleague': 'زميل',
+                'rv-stars-label': 'تقييمك:', 'rv-ph-message': 'رأيك في العمل معي...',
+                'rv-consent': 'أوافق على نشر رأيي في هذا الموقع',
+                'rv-btn': 'إرسال التقييم', 'rv-thanks': 'شكراً لك! وصلني تقييمك.',
+                'rv-need-stars': 'من فضلك اختر تقييماً من 1 إلى 5 نجوم.',
+                'rv-error': 'عذراً، لم يتم إرسال التقييم. حاول مرة أخرى.',
                 'nav-testimonials': 'آراء الناس', 'testimonials-title': 'آراء الناس',
                 't1-name': 'محمد أ.', 't1-role': 'مدير، P Zone',
                 't1-quote': '"أحمد يقدم تحليل بيانات دقيق ويلتزم دائماً بالمواعيد. محترف جداً."',
@@ -544,6 +607,55 @@
                 a.href = 'https://wa.me/201146433483?text=' + encodeURIComponent(msg);
             });
         }
+
+        // ── REVIEW FORM (stars + send without leaving the page) ────
+        (function () {
+            const form = document.getElementById('review-form');
+            const rating = document.getElementById('review-rating');
+            const stars = document.querySelectorAll('#review-stars .star');
+            const status = document.getElementById('review-status');
+            const btn = document.getElementById('review-btn');
+
+            function paint(n) {
+                stars.forEach(s => {
+                    const on = Number(s.dataset.value) <= n;
+                    s.classList.toggle('text-yellow-400', on);
+                    s.classList.toggle('text-gray-300', !on);
+                });
+            }
+            function showStatus(key) {            // keyed, so it re-translates on language switch
+                status.setAttribute('data-i18n', key);
+                status.textContent = T[currentLang][key];
+                status.classList.remove('hidden');
+            }
+            stars.forEach(s => {
+                s.addEventListener('click', () => {
+                    rating.value = s.dataset.value;
+                    paint(Number(rating.value));
+                    status.classList.add('hidden');
+                });
+                s.addEventListener('mouseenter', () => paint(Number(s.dataset.value)));
+            });
+            document.getElementById('review-stars').addEventListener('mouseleave', () => paint(Number(rating.value) || 0));
+
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                if (!rating.value) { showStatus('rv-need-stars'); return; }
+                btn.disabled = true;
+                try {
+                    const data = new FormData(form);
+                    data.set('rating', rating.value + ' / 5');
+                    const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+                    if (!res.ok) throw new Error(res.status);
+                    form.classList.add('hidden');
+                    document.getElementById('review-thanks').classList.remove('hidden');
+                } catch (err) {
+                    showStatus('rv-error');
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        })();
 
         // ── VISITOR COUNTER ────────────────────────────────────────
         // New counter (the old one is also hit by a copied version of this site).
