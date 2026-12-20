@@ -25,163 +25,191 @@
     <link rel="stylesheet" href="css/style.css">
     <style>body { font-family: 'Cairo', sans-serif; }</style>
 </head>
-<body class="bg-gray-900 relative transition-colors duration-300">
-    <img alt="" class="fixed inset-0 w-full h-full object-cover -z-10 opacity-30 dark:opacity-10" src="home/background-1920.webp" srcset="home/background-1280.webp 1280w, home/background-1920.webp 1920w, home/background-2560.webp 2560w, home/background-3840.webp 3840w" sizes="100vw"/>
+<body class="site-bg bg-no-repeat bg-center bg-fixed bg-cover min-h-screen transition-colors duration-300">
 
-    <!-- Back button -->
-    <a href="index.html"
-       class="fixed top-4 left-4 z-[200] bg-[#A64641]/80 text-white px-4 py-2 rounded-full backdrop-blur-sm hover:scale-105 transition-all shadow-lg flex items-center gap-2 text-sm font-bold">
-        <i class="fas fa-arrow-left"></i>
-        <span data-i18n="back-btn">Back</span>
-    </a>
-
-    <!-- Top-right controls -->
-    <div class="fixed top-4 right-4 flex gap-2 z-[200]">
-        <button id="lang-toggle" onclick="toggleLanguage()"
-                class="bg-[#595BA5]/80 text-white px-3 py-2 rounded-full text-sm font-bold backdrop-blur-sm hover:scale-105 transition-all shadow-lg">
-            العربية
-        </button>
-        <button onclick="toggleDarkMode()"
-                class="bg-[#595BA5]/80 text-white w-10 h-10 rounded-full backdrop-blur-sm hover:scale-105 transition-all shadow-lg flex items-center justify-center">
-            <i id="dark-icon" class="fas fa-moon"></i>
-        </button>
-    </div>
+    <!-- Top bar: home + tabs between the 4 project pages + language / dark mode -->
+    <header class="sticky top-0 z-[200] bg-white/75 dark:bg-slate-900/80 backdrop-blur-md border-b border-white/30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3">
+            <a href="index.html" class="shrink-0 bg-[#A64641] hover:bg-[#595BA5] text-white px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2 transition-colors">
+                <i class="fas fa-arrow-left rtl:rotate-180"></i><span data-i18n="back-btn">Home</span>
+            </a>
+            <nav class="flex-1 flex justify-center gap-1 overflow-x-auto">
+                <a href="excel.html" class="px-4 py-2 rounded-full text-sm font-bold text-[#132144] dark:text-slate-100 hover:bg-[#132144]/10 dark:hover:bg-white/10 whitespace-nowrap"><i class="fas fa-file-excel me-1"></i>Excel</a>
+                <a href="power-bi.html" class="px-4 py-2 rounded-full text-sm font-bold bg-[#132144] text-white whitespace-nowrap" aria-current="page"><i class="fas fa-chart-bar me-1"></i>Power BI</a>
+                <a href="mysql.html" class="px-4 py-2 rounded-full text-sm font-bold text-[#132144] dark:text-slate-100 hover:bg-[#132144]/10 dark:hover:bg-white/10 whitespace-nowrap"><i class="fas fa-database me-1"></i>MySQL</a>
+                <a href="python.html" class="px-4 py-2 rounded-full text-sm font-bold text-[#132144] dark:text-slate-100 hover:bg-[#132144]/10 dark:hover:bg-white/10 whitespace-nowrap"><i class="fab fa-python me-1"></i>Python</a>
+            </nav>
+            <div class="shrink-0 flex gap-2">
+                <button id="lang-toggle" onclick="toggleLanguage()"
+                        class="bg-[#595BA5] text-white px-3 py-2 rounded-full text-sm font-bold hover:scale-105 transition-all">
+                    العربية
+                </button>
+                <button onclick="toggleDarkMode()" aria-label="Dark mode"
+                        class="bg-[#595BA5] text-white w-9 h-9 rounded-full hover:scale-105 transition-all flex items-center justify-center">
+                    <i id="dark-icon" class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
 
     <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-[#A64641] z-[100]" style="width: 0%"></div>
 
-    <main class="container mx-auto p-6 flex flex-col items-center min-h-screen pt-20">
-        <h1 class="text-4xl font-bold mb-10 text-center text-white border-b-4 border-[#A64641] pb-2" data-i18n="page-title">
-            Power BI Dashboards
-        </h1>
+    <main class="container mx-auto px-4 py-10 flex flex-col items-center min-h-screen">
+        <!-- Page header -->
+        <section class="w-full max-w-6xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl shadow-lg p-6 md:p-8 mb-8 flex flex-col md:flex-row items-center gap-6 text-center md:text-start border border-white/20">
+            <img src="home/powerbi-logo.jpg" alt="Power BI" class="w-20 h-20 rounded-full shadow-md object-cover">
+            <div class="flex-1">
+                <h1 class="text-3xl md:text-4xl font-bold text-[#132144] dark:text-slate-100 mb-2" data-i18n="page-title">Power BI Reports</h1>
+                <p class="text-gray-600 dark:text-slate-300 text-lg" data-i18n="page-intro">Interactive Power BI dashboards with data modeling and DAX. Watch the demo videos or download the report files.</p>
+            </div>
+            <span class="bg-[#A64641] text-white font-bold px-5 py-2 rounded-full shadow whitespace-nowrap" data-i18n="page-count">7 reports</span>
+        </section>
 
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
 
-            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col">
                 <img alt="Medical Dashboard" class="w-full h-48 object-cover" src="power-bi/images/medical.png" data-video="power-bi/videos/medical.mp4" loading="lazy"/>
-                <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.pbix</span>
+                <div class="p-6 flex flex-col flex-1">
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj1-title">Medical Procedures Summary</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj1-desc">Distribution of exam tests across hospitals in Cairo and Giza regions.</p>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="https://app.powerbi.com/reportEmbed?reportId=86ee9c1f-8479-4d89-afc2-43e6ad500fb0&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
                         <i class="fas fa-external-link-alt me-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="power-bi/files/medical.pbix" download>
                         <i class="fas fa-download me-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
-                </div>
-                <div class="p-6">
-                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj1-title">Medical Procedures Summary</h2>
-                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj1-desc">Distribution of exam tests across hospitals in Cairo and Giza regions.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col">
                 <img alt="Sales Report" class="w-full h-48 object-cover" src="power-bi/images/sales-report.png" data-video="power-bi/videos/sales-report.mp4" loading="lazy"/>
-                <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.pbix</span>
+                <div class="p-6 flex flex-col flex-1">
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj2-title">Business Sales Insights</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj2-desc">Visualization of key business metrics for data-driven decisions.</p>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="https://app.powerbi.com/reportEmbed?reportId=9e6b0f45-a702-47e2-ad05-5b3c0823931e&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
                         <i class="fas fa-external-link-alt me-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="power-bi/files/sales-report.pbix" download>
                         <i class="fas fa-download me-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
-                </div>
-                <div class="p-6">
-                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj2-title">Business Sales Insights</h2>
-                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj2-desc">Visualization of key business metrics for data-driven decisions.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col">
                 <img alt="Data Modeling" class="w-full h-48 object-cover" src="power-bi/images/data-modeling.png" data-video="power-bi/videos/data-modeling.mp4" loading="lazy"/>
-                <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.pbix</span>
+                <div class="p-6 flex flex-col flex-1">
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj3-title">Advanced Data Modeling</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj3-desc">Complex DAX measures and relationship modeling for deep business analytics.</p>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="https://app.powerbi.com/reportEmbed?reportId=02f986d6-da84-40ac-ac50-40aee5006ae0&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
                         <i class="fas fa-external-link-alt me-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="power-bi/files/data-modeling.pbix" download>
                         <i class="fas fa-download me-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
-                </div>
-                <div class="p-6">
-                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj3-title">Advanced Data Modeling</h2>
-                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj3-desc">Complex DAX measures and relationship modeling for deep business analytics.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col">
                 <img alt="Absenteeism Dashboard" class="w-full h-48 object-cover" src="power-bi/images/absenteeism-dashboard.png" data-video="power-bi/videos/absenteeism-dashboard.mp4" loading="lazy"/>
-                <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.pbix</span>
+                <div class="p-6 flex flex-col flex-1">
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj4-title">HR Absenteeism Analysis</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj4-desc">Analyzing lateness patterns to help HR management take proactive actions.</p>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="https://app.powerbi.com/reportEmbed?reportId=bdad2da2-fe93-40f2-8ac8-1f4169d0e5c6&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
                         <i class="fas fa-external-link-alt me-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="power-bi/files/absenteeism-dashboard.pbix" download>
                         <i class="fas fa-download me-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
-                </div>
-                <div class="p-6">
-                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj4-title">HR Absenteeism Analysis</h2>
-                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj4-desc">Analyzing lateness patterns to help HR management take proactive actions.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col">
                 <img alt="Voice Report" class="w-full h-48 object-cover" src="power-bi/images/voice-report.png" data-video="power-bi/videos/voice-report.mp4" loading="lazy"/>
-                <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.pbix</span>
+                <div class="p-6 flex flex-col flex-1">
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj5-title">Call Center Voice Report</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj5-desc">Tracking Service Level, PCA, and call volume across different time periods.</p>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="https://app.powerbi.com/reportEmbed?reportId=885888e2-3e63-47f6-8929-76762f29868e&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
                         <i class="fas fa-external-link-alt me-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="power-bi/files/voice-report.pbix" download>
                         <i class="fas fa-download me-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
-                </div>
-                <div class="p-6">
-                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj5-title">Call Center Voice Report</h2>
-                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj5-desc">Tracking Service Level, PCA, and call volume across different time periods.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col">
                 <img alt="Project Costs Dashboard" class="w-full h-48 object-cover" src="power-bi/images/project-costs.png" data-video="power-bi/videos/project-costs.mp4" loading="lazy"/>
-                <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.pbix</span>
+                <div class="p-6 flex flex-col flex-1">
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj6-title">Project Cost Control</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj6-desc">Tracks contract value, net cost and change orders across 20 projects, flagging projects that spent over 90% of their contract.</p>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="https://app.powerbi.com/reportEmbed?reportId=85ef0449-bb2b-4747-87bc-fa568cf1f4f7&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
                         <i class="fas fa-external-link-alt me-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="power-bi/files/project-costs.pbix" download>
                         <i class="fas fa-download me-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
-                </div>
-                <div class="p-6">
-                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj6-title">Project Cost Control</h2>
-                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj6-desc">Tracks contract value, net cost and change orders across 20 projects, flagging projects that spent over 90% of their contract.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20">
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col">
                 <img alt="Vehicle Business Dashboard" class="w-full h-48 object-cover" src="power-bi/images/vehicle-business.png" data-video="power-bi/videos/vehicle-business.mp4" loading="lazy"/>
-                <div class="overlay">
-                    <a class="bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.pbix</span>
+                <div class="p-6 flex flex-col flex-1">
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj7-title">Vehicle Business P&amp;L</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj7-desc">Revenue, expenses and cumulative profit of a vehicle investment, with a revenue-to-profit waterfall and a toggle between personal share and the whole business.</p>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="https://app.powerbi.com/reportEmbed?reportId=adc7ae6b-0613-46bd-a08f-1ce8a91577ed&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
                         <i class="fas fa-external-link-alt me-2"></i> <span data-i18n="btn-view">View Report</span>
                     </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
                        href="power-bi/files/vehicle-business.pbix" download>
                         <i class="fas fa-download me-2"></i> <span data-i18n="btn-download">Download .pbix</span>
                     </a>
-                </div>
-                <div class="p-6">
-                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj7-title">Vehicle Business P&amp;L</h2>
-                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj7-desc">Revenue, expenses and cumulative profit of a vehicle investment, with a revenue-to-profit waterfall and a toggle between personal share and the whole business.</p>
+                    </div>
                 </div>
             </div>
 
+        </section>
+
+        <!-- Call to action -->
+        <section class="w-full max-w-6xl mt-12 rounded-2xl shadow-xl p-8 text-center text-white bg-gradient-to-br from-[#132144] via-[#595BA5] to-[#A64641]">
+            <h2 class="text-2xl md:text-3xl font-bold mb-2" data-i18n="cta-title">Like what you see?</h2>
+            <p class="text-white/90 text-lg mb-6" data-i18n="cta-line">I can build a Power BI report like this for your data.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="index.html#services" class="bg-white text-[#132144] font-bold px-7 py-3 rounded-full shadow-lg hover:scale-105 transition-transform"><i class="fas fa-briefcase me-2"></i><span data-i18n="cta-hire">Hire Me</span></a>
+                <a href="https://wa.me/201146433483" data-wa="wa-msg" target="_blank" rel="noopener" class="bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-3 rounded-full shadow-lg hover:scale-105 transition-transform"><i class="fab fa-whatsapp me-2"></i><span data-i18n="cta-wa">WhatsApp Me</span></a>
+            </div>
         </section>
     </main>
 
@@ -211,7 +239,10 @@
     <script>
         const T = {
             en: {
-                'back-btn': 'Back', 'page-title': 'Power BI Dashboards',
+                'page-intro': 'Interactive Power BI dashboards with data modeling and DAX. Watch the demo videos or download the report files.', 'page-count': '7 reports',
+                'cta-title': 'Like what you see?', 'cta-line': 'I can build a Power BI report like this for your data.',
+                'cta-hire': 'Hire Me', 'cta-wa': 'WhatsApp Me', 'wa-msg': "Hi Ahmed, I saw your Power BI projects and would like to talk about a project.",
+                'back-btn': 'Home', 'page-title': 'Power BI Reports',
                 'btn-view': 'View Report', 'btn-download': 'Download .pbix', 'btn-video': 'Watch Demo',
                 'proj1-title': 'Medical Procedures Summary', 'proj1-desc': 'Distribution of exam tests across hospitals in Cairo and Giza regions.',
                 'proj2-title': 'Business Sales Insights', 'proj2-desc': 'Visualization of key business metrics for data-driven decisions.',
@@ -222,7 +253,10 @@
                 'proj7-title': 'Vehicle Business P&L', 'proj7-desc': 'Revenue, expenses and cumulative profit of a vehicle investment, with a revenue-to-profit waterfall and a toggle between personal share and the whole business.',
             },
             ar: {
-                'back-btn': 'رجوع', 'page-title': 'لوحات Power BI',
+                'page-intro': 'لوحات Power BI تفاعلية مع نمذجة البيانات و DAX. شاهد فيديوهات العرض أو حمّل ملفات التقارير.', 'page-count': '7 تقارير',
+                'cta-title': 'أعجبك العمل؟', 'cta-line': 'أستطيع أن أبني لك تقرير Power BI مثله لبياناتك.',
+                'cta-hire': 'اطلب الخدمة', 'cta-wa': 'تواصل عبر واتساب', 'wa-msg': 'مرحباً أحمد، شاهدت مشاريع Power BI على موقعك وأود التحدث معك عن مشروع.',
+                'back-btn': 'الرئيسية', 'page-title': 'تقارير Power BI',
                 'btn-view': 'عرض التقرير', 'btn-download': 'تحميل .pbix', 'btn-video': 'شاهد الفيديو',
                 'proj1-title': 'ملخص الإجراءات الطبية', 'proj1-desc': 'توزيع الفحوصات عبر مستشفيات القاهرة والجيزة.',
                 'proj2-title': 'تحليلات مبيعات الأعمال', 'proj2-desc': 'تصور مرئي لمقاييس الأعمال الرئيسية لاتخاذ قرارات مبنية على البيانات.',
@@ -278,18 +312,18 @@
 
                 // Play badge on the thumbnail
                 const badge = document.createElement('div');
-                badge.className = 'absolute top-3 right-3 bg-black/60 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-2 pointer-events-none';
+                badge.className = 'absolute top-3 end-3 z-10 bg-black/60 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-2 pointer-events-none';
                 badge.innerHTML = '<i class="fas fa-play"></i> Video';
                 card.appendChild(badge);
 
-                // "Watch Demo" button as the first button in the overlay
+                // "Watch Demo" button as the first card button
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'bg-[#74B3AB] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg';
+                btn.className = 'bg-[#74B3AB] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1';
                 btn.innerHTML = '<i class="fas fa-play me-2"></i> <span data-i18n="btn-video"></span>';
                 btn.querySelector('span').textContent = T[currentLang]['btn-video'];
                 btn.addEventListener('click', () => openVideo(src));
-                card.querySelector('.overlay').prepend(btn);
+                card.querySelector('.card-actions').prepend(btn);
             }, { once: true });
             probe.src = src;
         });

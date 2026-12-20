@@ -25,34 +25,45 @@
     <link rel="stylesheet" href="css/style.css">
     <style>body { font-family: 'Cairo', sans-serif; }</style>
 </head>
-<body class="bg-gray-900 relative transition-colors duration-300">
-    <img alt="" class="fixed inset-0 w-full h-full object-cover -z-10 opacity-30 dark:opacity-10" src="home/background-1920.webp" srcset="home/background-1280.webp 1280w, home/background-1920.webp 1920w, home/background-2560.webp 2560w, home/background-3840.webp 3840w" sizes="100vw"/>
+<body class="site-bg bg-no-repeat bg-center bg-fixed bg-cover min-h-screen transition-colors duration-300">
 
-    <!-- Back button -->
-    <a href="index.html"
-       class="fixed top-4 left-4 z-[200] bg-[#A64641]/80 text-white px-4 py-2 rounded-full backdrop-blur-sm hover:scale-105 transition-all shadow-lg flex items-center gap-2 text-sm font-bold">
-        <i class="fas fa-arrow-left"></i>
-        <span data-i18n="back-btn">Back</span>
-    </a>
-
-    <!-- Top-right controls -->
-    <div class="fixed top-4 right-4 flex gap-2 z-[200]">
-        <button id="lang-toggle" onclick="toggleLanguage()"
-                class="bg-[#595BA5]/80 text-white px-3 py-2 rounded-full text-sm font-bold backdrop-blur-sm hover:scale-105 transition-all shadow-lg">
-            العربية
-        </button>
-        <button onclick="toggleDarkMode()"
-                class="bg-[#595BA5]/80 text-white w-10 h-10 rounded-full backdrop-blur-sm hover:scale-105 transition-all shadow-lg flex items-center justify-center">
-            <i id="dark-icon" class="fas fa-moon"></i>
-        </button>
-    </div>
+    <!-- Top bar: home + tabs between the 4 project pages + language / dark mode -->
+    <header class="sticky top-0 z-[200] bg-white/75 dark:bg-slate-900/80 backdrop-blur-md border-b border-white/30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3">
+            <a href="index.html" class="shrink-0 bg-[#A64641] hover:bg-[#595BA5] text-white px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2 transition-colors">
+                <i class="fas fa-arrow-left rtl:rotate-180"></i><span data-i18n="back-btn">Home</span>
+            </a>
+            <nav class="flex-1 flex justify-center gap-1 overflow-x-auto">
+                <a href="excel.html" class="px-4 py-2 rounded-full text-sm font-bold text-[#132144] dark:text-slate-100 hover:bg-[#132144]/10 dark:hover:bg-white/10 whitespace-nowrap"><i class="fas fa-file-excel me-1"></i>Excel</a>
+                <a href="power-bi.html" class="px-4 py-2 rounded-full text-sm font-bold text-[#132144] dark:text-slate-100 hover:bg-[#132144]/10 dark:hover:bg-white/10 whitespace-nowrap"><i class="fas fa-chart-bar me-1"></i>Power BI</a>
+                <a href="mysql.html" class="px-4 py-2 rounded-full text-sm font-bold text-[#132144] dark:text-slate-100 hover:bg-[#132144]/10 dark:hover:bg-white/10 whitespace-nowrap"><i class="fas fa-database me-1"></i>MySQL</a>
+                <a href="python.html" class="px-4 py-2 rounded-full text-sm font-bold bg-[#132144] text-white whitespace-nowrap" aria-current="page"><i class="fab fa-python me-1"></i>Python</a>
+            </nav>
+            <div class="shrink-0 flex gap-2">
+                <button id="lang-toggle" onclick="toggleLanguage()"
+                        class="bg-[#595BA5] text-white px-3 py-2 rounded-full text-sm font-bold hover:scale-105 transition-all">
+                    العربية
+                </button>
+                <button onclick="toggleDarkMode()" aria-label="Dark mode"
+                        class="bg-[#595BA5] text-white w-9 h-9 rounded-full hover:scale-105 transition-all flex items-center justify-center">
+                    <i id="dark-icon" class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
 
     <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-[#A64641] z-[100]" style="width: 0%"></div>
 
-    <main class="container mx-auto p-6 flex flex-col items-center min-h-screen pt-20">
-        <h1 class="text-4xl font-bold mb-4 text-center text-white border-b-4 border-[#A64641] pb-2" data-i18n="page-title">
-            Python Projects
-        </h1>
+    <main class="container mx-auto px-4 py-10 flex flex-col items-center min-h-screen">
+        <!-- Page header -->
+        <section class="w-full max-w-6xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl shadow-lg p-6 md:p-8 mb-8 flex flex-col md:flex-row items-center gap-6 text-center md:text-start border border-white/20">
+            <img src="home/python-logo.png" alt="Python" class="w-20 h-20 rounded-full shadow-md object-cover">
+            <div class="flex-1">
+                <h1 class="text-3xl md:text-4xl font-bold text-[#132144] dark:text-slate-100 mb-2" data-i18n="page-title">Python Projects</h1>
+                <p class="text-gray-600 dark:text-slate-300 text-lg" data-i18n="page-intro">Desktop and web apps that automate real data work. Download them, try the live demo, or read the code on GitHub.</p>
+            </div>
+            <span class="bg-[#A64641] text-white font-bold px-5 py-2 rounded-full shadow whitespace-nowrap" data-i18n="page-count">4 apps</span>
+        </section>
         <p id="github-note" class="hidden text-gray-400 mb-10 text-center text-sm" data-i18n="github-note">
             All projects are available on GitHub
         </p>
@@ -60,21 +71,12 @@
         <section class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-5xl">
 
             <!-- Project 1: Lawh (screenshot: py/1.png, installer: py/Lawh-Setup-1.0.0.exe) -->
-            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20" data-project="1">
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col" data-project="1">
                 <div class="project-thumb w-full h-48 bg-gradient-to-br from-[#132144] to-[#595BA5] flex items-center justify-center">
                     <i class="fas fa-database text-6xl text-white/80"></i>
                 </div>
-                <div class="overlay">
-                    <a class="repo-link bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
-                       href="#" target="_blank" rel="noopener">
-                        <i class="fab fa-github me-2"></i> <span data-i18n="btn-github">View on GitHub</span>
-                    </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
-                       href="py/Lawh-Setup-1.0.0.exe" download>
-                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-download-app">Download App</span>
-                    </a>
-                </div>
-                <div class="p-6">
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.exe</span>
+                <div class="p-6 flex flex-col flex-1">
                     <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj1-title"></h2>
                     <p class="card-desc text-gray-600 text-sm mb-4" data-i18n="proj1-desc"></p>
                     <div class="flex flex-wrap gap-2">
@@ -84,25 +86,26 @@
                         <span class="tag text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded font-bold uppercase">pywebview</span>
                         <span class="tag text-[10px] bg-yellow-100 text-yellow-800 px-2 py-1 rounded font-bold uppercase">Excel</span>
                     </div>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="repo-link bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="#" target="_blank" rel="noopener">
+                        <i class="fab fa-github me-2"></i> <span data-i18n="btn-github">View on GitHub</span>
+                    </a>
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="py/Lawh-Setup-1.0.0.exe" download>
+                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-download-app">Download App</span>
+                    </a>
+                    </div>
                 </div>
             </div>
 
             <!-- Project 2: Rasid (screenshot: py/2.jpg, installer: py/Rasid-Setup-1.0.0.exe) -->
-            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20" data-project="2">
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col" data-project="2">
                 <div class="project-thumb w-full h-48 bg-gradient-to-br from-[#A64641] to-[#595BA5] flex items-center justify-center">
                     <i class="fas fa-coins text-6xl text-white/80"></i>
                 </div>
-                <div class="overlay">
-                    <a class="repo-link bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
-                       href="#" target="_blank" rel="noopener">
-                        <i class="fab fa-github me-2"></i> <span data-i18n="btn-github">View on GitHub</span>
-                    </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
-                       href="py/Rasid-Setup-1.0.0.exe" download>
-                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-download-app">Download App</span>
-                    </a>
-                </div>
-                <div class="p-6">
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.exe</span>
+                <div class="p-6 flex flex-col flex-1">
                     <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj2-title"></h2>
                     <p class="card-desc text-gray-600 text-sm mb-4" data-i18n="proj2-desc"></p>
                     <div class="flex flex-wrap gap-2">
@@ -112,25 +115,25 @@
                         <span class="tag text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded font-bold uppercase">Excel</span>
                         <span class="tag text-[10px] bg-yellow-100 text-yellow-800 px-2 py-1 rounded font-bold uppercase">Power BI</span>
                     </div>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="repo-link bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="#" target="_blank" rel="noopener">
+                        <i class="fab fa-github me-2"></i> <span data-i18n="btn-github">View on GitHub</span>
+                    </a>
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="py/Rasid-Setup-1.0.0.exe" download>
+                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-download-app">Download App</span>
+                    </a>
+                    </div>
                 </div>
             </div>
 
             <!-- Project 3: Excel Invoice Merger (screenshot: py/3.png, live demo on Streamlit) -->
-            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20" data-project="3">
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col" data-project="3">
                 <div class="project-thumb w-full h-48 bg-gradient-to-br from-[#74B3AB] to-[#132144] flex items-center justify-center">
                     <i class="fas fa-file-invoice text-6xl text-white/80"></i>
                 </div>
-                <div class="overlay">
-                    <a class="repo-link bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
-                       href="#" target="_blank" rel="noopener">
-                        <i class="fab fa-github me-2"></i> <span data-i18n="btn-github">View on GitHub</span>
-                    </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
-                       href="https://excel-invoice-merger.streamlit.app/" target="_blank" rel="noopener">
-                        <i class="fas fa-play me-2"></i> <span data-i18n="btn-demo">Live Demo</span>
-                    </a>
-                </div>
-                <div class="p-6">
+                <div class="p-6 flex flex-col flex-1">
                     <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj3-title"></h2>
                     <p class="card-desc text-gray-600 text-sm mb-4" data-i18n="proj3-desc"></p>
                     <div class="flex flex-wrap gap-2">
@@ -140,25 +143,26 @@
                         <span class="tag text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded font-bold uppercase">rapidfuzz</span>
                         <span class="tag text-[10px] bg-yellow-100 text-yellow-800 px-2 py-1 rounded font-bold uppercase">Streamlit</span>
                     </div>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="repo-link bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="#" target="_blank" rel="noopener">
+                        <i class="fab fa-github me-2"></i> <span data-i18n="btn-github">View on GitHub</span>
+                    </a>
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="https://excel-invoice-merger.streamlit.app/" target="_blank" rel="noopener">
+                        <i class="fas fa-play me-2"></i> <span data-i18n="btn-demo">Live Demo</span>
+                    </a>
+                    </div>
                 </div>
             </div>
 
             <!-- Project 4: Shift Schedule Generator (screenshot: py/4.png, app: py/ShiftScheduler.exe) -->
-            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20" data-project="4">
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col" data-project="4">
                 <div class="project-thumb w-full h-48 bg-gradient-to-br from-[#595BA5] to-[#74B3AB] flex items-center justify-center">
                     <i class="fas fa-calendar-alt text-6xl text-white/80"></i>
                 </div>
-                <div class="overlay">
-                    <a class="repo-link bg-[#132144] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
-                       href="#" target="_blank" rel="noopener">
-                        <i class="fab fa-github me-2"></i> <span data-i18n="btn-github">View on GitHub</span>
-                    </a>
-                    <a class="bg-[#A64641] text-white px-8 py-2 rounded-full hover:bg-[#595BA5] transition-all w-44 text-center font-bold shadow-lg"
-                       href="py/ShiftScheduler.exe" download>
-                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-download-app">Download App</span>
-                    </a>
-                </div>
-                <div class="p-6">
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.exe</span>
+                <div class="p-6 flex flex-col flex-1">
                     <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj4-title"></h2>
                     <p class="card-desc text-gray-600 text-sm mb-4" data-i18n="proj4-desc"></p>
                     <div class="flex flex-wrap gap-2">
@@ -167,9 +171,29 @@
                         <span class="tag text-[10px] bg-purple-100 text-purple-800 px-2 py-1 rounded font-bold uppercase">openpyxl</span>
                         <span class="tag text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded font-bold uppercase">Excel</span>
                     </div>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="repo-link bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="#" target="_blank" rel="noopener">
+                        <i class="fab fa-github me-2"></i> <span data-i18n="btn-github">View on GitHub</span>
+                    </a>
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="py/ShiftScheduler.exe" download>
+                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-download-app">Download App</span>
+                    </a>
+                    </div>
                 </div>
             </div>
 
+        </section>
+
+        <!-- Call to action -->
+        <section class="w-full max-w-6xl mt-12 rounded-2xl shadow-xl p-8 text-center text-white bg-gradient-to-br from-[#132144] via-[#595BA5] to-[#A64641]">
+            <h2 class="text-2xl md:text-3xl font-bold mb-2" data-i18n="cta-title">Like what you see?</h2>
+            <p class="text-white/90 text-lg mb-6" data-i18n="cta-line">I can build a tool like this to automate your work.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="index.html#services" class="bg-white text-[#132144] font-bold px-7 py-3 rounded-full shadow-lg hover:scale-105 transition-transform"><i class="fas fa-briefcase me-2"></i><span data-i18n="cta-hire">Hire Me</span></a>
+                <a href="https://wa.me/201146433483" data-wa="wa-msg" target="_blank" rel="noopener" class="bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-3 rounded-full shadow-lg hover:scale-105 transition-transform"><i class="fab fa-whatsapp me-2"></i><span data-i18n="cta-wa">WhatsApp Me</span></a>
+            </div>
         </section>
     </main>
 
@@ -188,7 +212,10 @@
     <script>
         const T = {
             en: {
-                'back-btn': 'Back', 'page-title': 'Python Projects',
+                'page-intro': 'Desktop and web apps that automate real data work. Download them, try the live demo, or read the code on GitHub.', 'page-count': '4 apps',
+                'cta-title': 'Like what you see?', 'cta-line': 'I can build a tool like this to automate your work.',
+                'cta-hire': 'Hire Me', 'cta-wa': 'WhatsApp Me', 'wa-msg': "Hi Ahmed, I saw your Python projects and would like to talk about a project.",
+                'back-btn': 'Home', 'page-title': 'Python Projects',
                 'github-note': 'All projects are available on GitHub',
                 'btn-github': 'View on GitHub',
                 'btn-download-app': 'Download App',
@@ -203,7 +230,10 @@
                 'proj4-desc': "A desktop app that builds a whole team's weekly shift schedule in under a second: it meets the daily headcount of every shift for men and women, gives priority to the oldest request and explains why any request was refused, gives every employee a day off, and exports a formatted Excel file. Arabic and English.",
             },
             ar: {
-                'back-btn': 'رجوع', 'page-title': 'مشاريع Python',
+                'page-intro': 'برامج سطح مكتب وتطبيقات ويب تؤتمت أعمال بيانات حقيقية. حمّلها أو جرّب العرض المباشر أو اقرأ الكود على GitHub.', 'page-count': '4 برامج',
+                'cta-title': 'أعجبك العمل؟', 'cta-line': 'أستطيع أن أبني لك أداة مثلها تؤتمت عملك.',
+                'cta-hire': 'اطلب الخدمة', 'cta-wa': 'تواصل عبر واتساب', 'wa-msg': 'مرحباً أحمد، شاهدت مشاريع Python على موقعك وأود التحدث معك عن مشروع.',
+                'back-btn': 'الرئيسية', 'page-title': 'مشاريع Python',
                 'github-note': 'جميع المشاريع متاحة على GitHub',
                 'btn-github': 'عرض على GitHub',
                 'btn-download-app': 'تحميل البرنامج',
@@ -239,10 +269,10 @@
             // GitHub button
             if (REPOS[n]) {
                 card.querySelector('.repo-link').href = REPOS[n];
-            } else if (card.querySelectorAll('.overlay a').length > 1) {
+            } else if (card.querySelectorAll('.card-actions a').length > 1) {
                 card.querySelector('.repo-link').remove();   // keep the other buttons
             } else {
-                card.querySelector('.overlay').remove();
+                card.querySelector('.card-actions').remove();
             }
 
             // Screenshot from py/<n>.png|jpg|jpeg|webp; keeps the icon if none exists

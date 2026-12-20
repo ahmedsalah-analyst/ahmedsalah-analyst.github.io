@@ -36,6 +36,11 @@ function applyLanguage(T, lang) {
         else el.textContent = t[key];
     });
 
+    document.querySelectorAll('[data-wa]').forEach(a => {
+        const msg = t && t[a.getAttribute('data-wa')];
+        if (msg) a.href = 'https://wa.me/201146433483?text=' + encodeURIComponent(msg);
+    });
+
     const btn = document.getElementById('lang-toggle');
     if (btn) btn.textContent = lang === 'en' ? 'العربية' : 'English';
 }
