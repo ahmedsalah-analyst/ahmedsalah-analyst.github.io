@@ -90,15 +90,13 @@
             <div class="mt-12 flex flex-wrap justify-center gap-3">
                 <a class="w-44 py-2 text-white bg-[#595BA5]/50 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#profile" data-i18n="nav-profile">Profile</a>
                 <a class="w-44 py-2 text-white bg-[#595BA5]/60 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#services" data-i18n="nav-services">Services</a>
-                <!-- Hidden while the Skills section is hidden (un-comment to show it again):
-                <a class="w-44 py-2 text-white bg-[#595BA5]/70 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#skills" data-i18n="nav-skills">Skills</a> -->
+                <a class="w-44 py-2 text-white bg-[#595BA5]/70 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#skills" data-i18n="nav-skills">Skills</a>
                 <a class="w-44 py-2 text-white bg-[#595BA5]/80 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#experience" data-i18n="nav-experience">Experience</a>
                 <a class="w-44 py-2 text-white bg-[#595BA5]/90 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#courses-projects" data-i18n="nav-courses">Courses &amp; Projects</a>
                 <!-- Not needed: Request a Quote is inside the Services card, so the Services button covers it:
                 <a class="w-44 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#quote" data-i18n="nav-quote">Request a Quote</a> -->
                 <a class="w-44 py-2 text-white bg-[#A64641]/90 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#review" data-i18n="nav-review">Rate My Work</a>
-                <!-- Hidden until real testimonials are added (also remove "hidden" from the #testimonials section):
-                <a class="w-44 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#testimonials" data-i18n="nav-testimonials">What People Say</a> -->
+                <a class="w-44 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#testimonials" data-i18n="nav-testimonials">What People Say</a>
             </div>
             <a href="#profile" class="block w-fit mx-auto mt-10 text-white/70 hover:text-white animate-bounce" aria-label="Scroll down"><i class="fas fa-chevron-down text-2xl"></i></a>
         </div>
@@ -280,7 +278,7 @@
 
     <!-- Skills Section: HIDDEN for now (until it is rebuilt on certificates / courses).
          To show it: remove the word "hidden" below and un-comment the Skills button at the top. -->
-    <div hidden class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="skills" style="max-width: 900px;">
+    <div class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="skills" style="max-width: 900px;">
         <h2 class="card-text text-2xl font-bold mb-6 text-[#132144]" data-i18n="skills-title">Skills</h2>
         <div class="space-y-5">
             <div>
@@ -326,21 +324,19 @@
     <div class="glass-card container mx-auto p-4 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="experience" style="max-width: 900px;">
         <h2 class="card-text text-2xl font-bold mb-4 text-[#132144]" data-i18n="exp-title">Experience</h2>
 
-        <div class="relative flex items-center justify-center px-4 md:px-12">
-            <button id="prevBtn" class="absolute left-0 bg-[#A64641] text-white p-3 rounded-full shadow-lg hover:scale-110 transition-all z-20">
-                <i class="fas fa-chevron-left"></i>
-            </button>
+        <div class="relative">
 
-            <div id="experience-cards" class="w-full">
+            <div id="experience-cards" class="relative border-s-2 border-[#A64641]/40 ms-3 md:ms-6">
 
-                <div class="experience-card flex flex-col md:flex-row items-center gap-6 p-6 transition-all duration-500">
-                    <div class="w-40 h-40 flex-shrink-0">
+                <div class="experience-card relative flex flex-col md:flex-row items-center md:items-start gap-6 py-6 ps-8 pe-2">
+                    <span class="absolute -start-[9px] top-10 w-4 h-4 rounded-full bg-[#A64641] ring-4 ring-white/70" aria-hidden="true"></span>
+                    <div class="w-28 h-28 flex-shrink-0">
                         <img alt="P Zone" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/pzone.png" loading="lazy"/>
                     </div>
                     <div class="text-start flex-1">
                         <h2 class="card-text text-xl font-bold text-[#132144] mb-1" data-i18n="exp5-title">Cost Accountant &amp; Data Analyst | P Zone</h2>
                         <p class="text-sm font-semibold text-[#A64641] mb-3"><i class="far fa-calendar-alt me-1"></i><span data-i18n="exp5-date">Mar 2025 – Nov 2026</span></p>
-                        <ul class="card-text text-[#132144] space-y-2 border-s-2 border-[#A64641] ps-4">
+                        <ul class="card-text text-[#132144] space-y-2">
                             <li data-i18n="exp5-li1">• Responsible for data entry and analysis in the Cost Control department.</li>
                             <li data-i18n="exp5-li2">• Ensured accurate recording of financial data to support budgeting and cost efficiency.</li>
                             <li data-i18n="exp5-li3">• Assisted in financial reporting and reconciliation tasks.</li>
@@ -349,14 +345,15 @@
                         </ul>
                     </div>
                 </div>
-                <div class="experience-card flex flex-col md:flex-row items-center gap-6 p-6 transition-all duration-500 hidden">
-                    <div class="w-40 h-40 flex-shrink-0">
+                <div class="experience-card relative flex flex-col md:flex-row items-center md:items-start gap-6 py-6 ps-8 pe-2">
+                    <span class="absolute -start-[9px] top-10 w-4 h-4 rounded-full bg-[#A64641] ring-4 ring-white/70" aria-hidden="true"></span>
+                    <div class="w-28 h-28 flex-shrink-0">
                         <img alt="Accountant" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/accountant-480.webp" srcset="home/accountant-320.webp 320w, home/accountant-480.webp 480w" sizes="160px" loading="lazy"/>
                     </div>
                     <div class="text-start flex-1">
                         <h2 class="card-text text-xl font-bold text-[#132144] mb-1" data-i18n="exp4-title">Accountant | Accounting Office</h2>
                         <p class="text-sm font-semibold text-[#A64641] mb-3"><i class="far fa-calendar-alt me-1"></i><span data-i18n="exp4-date">Jan 2023 – Jan 2025</span></p>
-                        <ul class="card-text text-[#132144] space-y-2 border-s-2 border-[#A64641] ps-4">
+                        <ul class="card-text text-[#132144] space-y-2">
                             <li data-i18n="exp4-li1">• Managed sales and purchase invoices for accurate financial records.</li>
                             <li data-i18n="exp4-li2">• Handled journal entries and general ledger to track transactions.</li>
                             <li data-i18n="exp4-li3">• Prepared and reviewed trial balances to ensure financial accuracy.</li>
@@ -365,14 +362,15 @@
                     </div>
                 </div>
 
-                <div class="experience-card flex flex-col md:flex-row items-center gap-6 p-6 transition-all duration-500 hidden">
-                    <div class="w-40 h-40 flex-shrink-0">
+                <div class="experience-card relative flex flex-col md:flex-row items-center md:items-start gap-6 py-6 ps-8 pe-2">
+                    <span class="absolute -start-[9px] top-10 w-4 h-4 rounded-full bg-[#A64641] ring-4 ring-white/70" aria-hidden="true"></span>
+                    <div class="w-28 h-28 flex-shrink-0">
                         <img alt="Alfascan" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/alfascan.png" loading="lazy"/>
                     </div>
                     <div class="text-start flex-1">
                         <h2 class="card-text text-xl font-bold text-[#132144] mb-1" data-i18n="exp1-title">Customer Service Agent | Alfascan</h2>
                         <p class="text-sm font-semibold text-[#A64641] mb-3"><i class="far fa-calendar-alt me-1"></i><span data-i18n="exp1-date">Feb 2022 – Mar 2025</span></p>
-                        <ul class="card-text text-[#132144] space-y-2 border-s-2 border-[#A64641] ps-4">
+                        <ul class="card-text text-[#132144] space-y-2">
                             <li data-i18n="exp1-li1">• Collaborated with team members to improve service delivery and customer satisfaction.</li>
                             <li data-i18n="exp1-li2">• Managed customer inquiries and provided solutions in a timely manner.</li>
                             <li data-i18n="exp1-li3">• Maintained accurate records of customer interactions using internal databases.</li>
@@ -381,28 +379,30 @@
                     </div>
                 </div>
 
-                <div class="experience-card flex flex-col md:flex-row items-center gap-6 p-6 transition-all duration-500 hidden">
-                    <div class="w-40 h-40 flex-shrink-0">
+                <div class="experience-card relative flex flex-col md:flex-row items-center md:items-start gap-6 py-6 ps-8 pe-2">
+                    <span class="absolute -start-[9px] top-10 w-4 h-4 rounded-full bg-[#A64641] ring-4 ring-white/70" aria-hidden="true"></span>
+                    <div class="w-28 h-28 flex-shrink-0">
                         <img alt="Restaurant" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/restaurant.jpg" loading="lazy"/>
                     </div>
                     <div class="text-start flex-1">
                         <h2 class="card-text text-xl font-bold text-[#132144] mb-1" data-i18n="exp3-title">Cashier | Al-Fashoria</h2>
                         <p class="text-sm font-semibold text-[#A64641] mb-3"><i class="far fa-calendar-alt me-1"></i><span data-i18n="exp3-date">Earlier experience</span></p>
-                        <ul class="card-text text-[#132144] space-y-2 border-s-2 border-[#A64641] ps-4">
+                        <ul class="card-text text-[#132144] space-y-2">
                             <li data-i18n="exp3-li1">• Handled customer orders with accuracy.</li>
                             <li data-i18n="exp3-li2">• Maintained daily balance sheets.</li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="experience-card flex flex-col md:flex-row items-center gap-6 p-6 transition-all duration-500 hidden">
-                    <div class="w-40 h-40 flex-shrink-0">
+                <div class="experience-card relative flex flex-col md:flex-row items-center md:items-start gap-6 py-6 ps-8 pe-2">
+                    <span class="absolute -start-[9px] top-10 w-4 h-4 rounded-full bg-[#A64641] ring-4 ring-white/70" aria-hidden="true"></span>
+                    <div class="w-28 h-28 flex-shrink-0">
                         <img alt="Drawing" class="rounded-full w-full h-full object-cover shadow-lg border-2 border-[#132144]" src="home/drawing.jpg" loading="lazy"/>
                     </div>
                     <div class="text-start flex-1">
                         <h2 class="card-text text-xl font-bold text-[#132144] mb-1" data-i18n="exp2-title">Illustrator | Drawing</h2>
                         <p class="text-sm font-semibold text-[#A64641] mb-3"><i class="far fa-calendar-alt me-1"></i><span data-i18n="exp2-date">Earlier experience</span></p>
-                        <ul class="card-text text-[#132144] space-y-2 border-s-2 border-[#A64641] ps-4">
+                        <ul class="card-text text-[#132144] space-y-2">
                             <li data-i18n="exp2-li1">• Created custom portraits for clients.</li>
                             <li data-i18n="exp2-li2">• Used Adobe Premiere for video editing.</li>
                         </ul>
@@ -412,9 +412,6 @@
 
             </div>
 
-            <button id="nextBtn" class="absolute right-0 bg-[#A64641] text-white p-3 rounded-full shadow-lg hover:scale-110 transition-all z-20">
-                <i class="fas fa-chevron-right"></i>
-            </button>
         </div>
     </div>
 
@@ -487,7 +484,7 @@
     </div>
     <!-- Testimonials Section: HIDDEN until real testimonials are added.
          To show it: remove the word "hidden" below and un-comment the nav link at the top. -->
-    <div hidden class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="testimonials" style="max-width: 900px;">
+    <div class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="testimonials" style="max-width: 900px;">
         <h2 class="card-text text-2xl font-bold mb-8 text-[#132144]" data-i18n="testimonials-title">What People Say</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
@@ -919,26 +916,6 @@
             }
         }
 
-        // ── EXPERIENCE SLIDER ──────────────────────────────────────
-        const cards = document.querySelectorAll('.experience-card');
-        let currentIndex = 0;
-
-        function updateDisplay() {
-            cards.forEach((card, i) => {
-                if (i === currentIndex) {
-                    card.classList.remove('hidden');
-                    setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateX(0)'; }, 10);
-                } else {
-                    card.classList.add('hidden');
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateX(20px)';
-                }
-            });
-        }
-
-        document.getElementById('nextBtn')?.addEventListener('click', () => { currentIndex = (currentIndex + 1) % cards.length; updateDisplay(); });
-        document.getElementById('prevBtn')?.addEventListener('click', () => { currentIndex = (currentIndex - 1 + cards.length) % cards.length; updateDisplay(); });
-
         // ── SCROLL REVEAL ──────────────────────────────────────────
         const revealEls = document.querySelectorAll('.container');
         revealEls.forEach(el => el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10'));
@@ -979,12 +956,11 @@
             renderPicked();
             setHeroWa();
             getRealVisits();
-            updateDisplay();
             revealOnScroll();
             startTyping();
         });
         window.addEventListener('scroll', revealOnScroll);
-        window.addEventListener('load', () => { updateDisplay(); revealOnScroll(); });
+        window.addEventListener('load', revealOnScroll);
     </script>
 
 </body>
