@@ -81,10 +81,12 @@
             <div class="mt-12 flex flex-wrap justify-center gap-3">
                 <a class="w-44 py-2 text-white bg-[#595BA5]/50 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#profile" data-i18n="nav-profile">Profile</a>
                 <a class="w-44 py-2 text-white bg-[#595BA5]/60 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#services" data-i18n="nav-services">Services</a>
-                <a class="w-44 py-2 text-white bg-[#595BA5]/70 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#skills" data-i18n="nav-skills">Skills</a>
+                <!-- Hidden while the Skills section is hidden (un-comment to show it again):
+                <a class="w-44 py-2 text-white bg-[#595BA5]/70 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#skills" data-i18n="nav-skills">Skills</a> -->
                 <a class="w-44 py-2 text-white bg-[#595BA5]/80 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#experience" data-i18n="nav-experience">Experience</a>
                 <a class="w-44 py-2 text-white bg-[#595BA5]/90 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#courses-projects" data-i18n="nav-courses">Courses &amp; Projects</a>
-                <a class="w-44 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#quote" data-i18n="nav-quote">Request a Quote</a>
+                <!-- Not needed: Request a Quote is inside the Services card, so the Services button covers it:
+                <a class="w-44 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#quote" data-i18n="nav-quote">Request a Quote</a> -->
                 <a class="w-44 py-2 text-white bg-[#A64641]/90 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#review" data-i18n="nav-review">Rate My Work</a>
                 <!-- Hidden until real testimonials are added (also remove "hidden" from the #testimonials section):
                 <a class="w-44 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#testimonials" data-i18n="nav-testimonials">What People Say</a> -->
@@ -202,8 +204,9 @@
         </div>
     </div>
 
-    <!-- Skills Section -->
-    <div class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="skills" style="max-width: 900px;">
+    <!-- Skills Section: HIDDEN for now (until it is rebuilt on certificates / courses).
+         To show it: remove the word "hidden" below and un-comment the Skills button at the top. -->
+    <div hidden class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="skills" style="max-width: 900px;">
         <h2 class="card-text text-2xl font-bold mb-6 text-[#132144]" data-i18n="skills-title">Skills</h2>
         <div class="space-y-5">
             <div>
