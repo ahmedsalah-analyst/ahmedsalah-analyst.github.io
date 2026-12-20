@@ -42,20 +42,55 @@
         <i class="fas fa-chevron-up"></i>
     </div>
 
-    <!-- Landing Navigation -->
-    <div class="relative z-10 flex items-center justify-center min-h-screen">
-        <div class="flex flex-col items-center space-y-4">
-            <a class="w-56 py-2 text-white bg-[#595BA5]/50 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#profile" data-i18n="nav-profile">Profile</a>
-            <a class="w-56 py-2 text-white bg-[#595BA5]/60 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#services" data-i18n="nav-services">Services</a>
-            <a class="w-56 py-2 text-white bg-[#595BA5]/70 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#skills" data-i18n="nav-skills">Skills</a>
-            <a class="w-56 py-2 text-white bg-[#595BA5]/80 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#experience" data-i18n="nav-experience">Experience</a>
-            <a class="w-56 py-2 text-white bg-[#595BA5]/90 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#courses-projects" data-i18n="nav-courses">Courses &amp; Projects</a>
-            <a class="w-56 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#quote" data-i18n="nav-quote">Request a Quote</a>
-            <a class="w-56 py-2 text-white bg-[#A64641]/90 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#review" data-i18n="nav-review">Rate My Work</a>
-            <!-- Hidden until real testimonials are added (also remove "hidden" from the #testimonials section):
-            <a class="w-56 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#testimonials" data-i18n="nav-testimonials">What People Say</a> -->
+    <!-- Hero: first screen (name, title, one line, two buttons, photo). The section buttons stay under it. -->
+    <section class="relative z-10 min-h-screen flex items-center">
+        <div class="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-[#132144]/75 via-[#132144]/45 to-transparent dark:from-black/80 dark:via-black/60"></div>
+        <div class="relative max-w-6xl mx-auto px-4 pt-20 pb-10 w-full">
+            <div class="grid md:grid-cols-[1.2fr_1fr] gap-10 items-center">
+                <div class="text-white text-center md:text-start">
+                    <p class="text-[#74B3AB] font-bold mb-2" data-i18n="hero-hello">Hi, I'm</p>
+                    <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-3" data-i18n="name">Ahmed Salah</h1>
+                    <h2 class="text-xl md:text-2xl font-bold text-[#f3c6c4] mb-5" data-i18n="hero-title">Financial Data Analyst</h2>
+                    <p class="text-lg md:text-xl text-white/90 leading-relaxed max-w-xl mx-auto md:mx-0 mb-8" data-i18n="hero-line">I save you hours of manual work: Excel dashboards, Power BI reports and Python tools that run in one click.</p>
+                    <div class="flex flex-wrap gap-3 justify-center md:justify-start">
+                        <a href="#courses-projects" class="bg-[#A64641] hover:bg-[#595BA5] text-white font-bold px-7 py-3 rounded-full shadow-lg transition-all hover:scale-105">
+                            <i class="fas fa-briefcase me-2"></i><span data-i18n="hero-work">See My Work</span>
+                        </a>
+                        <a id="hero-wa" href="https://wa.me/201146433483" target="_blank" rel="noopener" class="bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-3 rounded-full shadow-lg transition-all hover:scale-105">
+                            <i class="fab fa-whatsapp me-2"></i><span data-i18n="hero-wa">WhatsApp Me</span>
+                        </a>
+                    </div>
+                    <div class="flex gap-4 mt-8 text-xl text-white/80 justify-center md:justify-start">
+                        <a href="https://www.linkedin.com/in/ahmed-salah-8a681a225/" target="_blank" rel="noopener" title="LinkedIn" class="hover:text-white"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/ahmedsalah-analyst" target="_blank" rel="noopener" title="GitHub" class="hover:text-white"><i class="fab fa-github"></i></a>
+                        <a href="mailto:ahmedsalahfarah733@gmail.com" title="Email" class="hover:text-white"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="relative">
+                        <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#A64641] via-[#595BA5] to-[#74B3AB] opacity-80 blur-md"></div>
+                        <img alt="Ahmed Salah" class="relative w-60 md:w-80 rounded-[2rem] bg-white shadow-2xl" width="400" height="533"
+                             src="home/ahmed-salah-800.webp" srcset="home/ahmed-salah-400.webp 400w, home/ahmed-salah-800.webp 800w, home/ahmed-salah-1200.webp 1200w"
+                             sizes="(max-width: 768px) 240px, 320px"/>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section buttons (same links as before, now in a row under the hero) -->
+            <div class="mt-12 flex flex-wrap justify-center gap-3">
+                <a class="w-44 py-2 text-white bg-[#595BA5]/50 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#profile" data-i18n="nav-profile">Profile</a>
+                <a class="w-44 py-2 text-white bg-[#595BA5]/60 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#services" data-i18n="nav-services">Services</a>
+                <a class="w-44 py-2 text-white bg-[#595BA5]/70 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#skills" data-i18n="nav-skills">Skills</a>
+                <a class="w-44 py-2 text-white bg-[#595BA5]/80 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#experience" data-i18n="nav-experience">Experience</a>
+                <a class="w-44 py-2 text-white bg-[#595BA5]/90 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#courses-projects" data-i18n="nav-courses">Courses &amp; Projects</a>
+                <a class="w-44 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#quote" data-i18n="nav-quote">Request a Quote</a>
+                <a class="w-44 py-2 text-white bg-[#A64641]/90 backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#review" data-i18n="nav-review">Rate My Work</a>
+                <!-- Hidden until real testimonials are added (also remove "hidden" from the #testimonials section):
+                <a class="w-44 py-2 text-white bg-[#595BA5] backdrop-blur-md border border-white/20 rounded-full text-center hover:scale-105 transition-all shadow-lg" href="#testimonials" data-i18n="nav-testimonials">What People Say</a> -->
+            </div>
+            <a href="#profile" class="block w-fit mx-auto mt-10 text-white/70 hover:text-white animate-bounce" aria-label="Scroll down"><i class="fas fa-chevron-down text-2xl"></i></a>
         </div>
-    </div>
+    </section>
 
     <!-- Profile Section -->
     <div class="glass-card container mx-auto p-4 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6 flex flex-col md:flex-row md:gap-6" id="profile" style="max-width: 900px;">
@@ -438,6 +473,9 @@
         // ── PAGE TRANSLATIONS ──────────────────────────────────────
         const T = {
             en: {
+                'hero-hello': "Hi, I'm", 'hero-title': 'Financial Data Analyst',
+                'hero-line': 'I save you hours of manual work: Excel dashboards, Power BI reports and Python tools that run in one click.',
+                'hero-work': 'See My Work', 'hero-wa': 'WhatsApp Me', 'hero-wa-msg': 'Hi Ahmed, I saw your portfolio and would like to talk about a project.',
                 'name': 'Ahmed Salah', 'nav-profile': 'Profile', 'nav-skills': 'Skills', 'nav-experience': 'Experience',
                 'nav-courses': 'Courses & Projects', 
                 'job-title': 'Data Analysis',
@@ -514,6 +552,9 @@
                 't3-quote': '"His Power BI reports gave us clear visibility into our financials. Highly recommended."',
             },
             ar: {
+                'hero-hello': 'مرحباً، أنا', 'hero-title': 'محلل بيانات مالي',
+                'hero-line': 'أوفّر عليك ساعات العمل اليدوي: لوحات Excel وتقارير Power BI وبرامج Python تعمل بضغطة زر.',
+                'hero-work': 'شاهد أعمالي', 'hero-wa': 'تواصل عبر واتساب', 'hero-wa-msg': 'مرحباً أحمد، شاهدت موقعك وأود التحدث معك عن مشروع.',
                 'name': 'أحمد صلاح', 'nav-profile': 'الملف الشخصي', 'nav-skills': 'المهارات', 'nav-experience': 'الخبرات',
                 'nav-courses': 'الدورات والمشاريع', 
                 'job-title': 'تحليل البيانات',
@@ -596,6 +637,12 @@
             currentLang = currentLang === 'en' ? 'ar' : 'en';
             applyLanguage(T, currentLang);
             renderPicked();
+            setHeroWa();
+        }
+
+        // ── HERO WhatsApp button (ready message in the page language) ──
+        function setHeroWa() {
+            document.getElementById('hero-wa').href = 'https://wa.me/201146433483?text=' + encodeURIComponent(T[currentLang]['hero-wa-msg']);
         }
 
         // ── PICK SERVICES + REQUEST A QUOTE (e-mail or WhatsApp) ──
@@ -807,6 +854,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             applyLanguage(T, currentLang);
             renderPicked();
+            setHeroWa();
             getRealVisits();
             updateDisplay();
             revealOnScroll();
