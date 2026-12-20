@@ -59,7 +59,7 @@
                     <h2 class="text-xl md:text-2xl font-bold text-[#f3c6c4] mb-5" data-i18n="hero-title">Financial Data Analyst</h2>
                     <p class="text-lg md:text-xl text-white/90 leading-relaxed max-w-xl mx-auto md:mx-0 mb-8" data-i18n="hero-line">I save you hours of manual work: Excel dashboards, Power BI reports and Python tools that run in one click.</p>
                     <div class="flex flex-wrap gap-3 justify-center md:justify-start">
-                        <a href="#courses-projects" class="bg-[#A64641] hover:bg-[#595BA5] text-white font-bold px-7 py-3 rounded-full shadow-lg transition-all hover:scale-105">
+                        <a href="#featured" class="bg-[#A64641] hover:bg-[#595BA5] text-white font-bold px-7 py-3 rounded-full shadow-lg transition-all hover:scale-105">
                             <i class="fas fa-briefcase me-2"></i><span data-i18n="hero-work">See My Work</span>
                         </a>
                         <a id="hero-wa" href="https://wa.me/201146433483" target="_blank" rel="noopener" class="bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-3 rounded-full shadow-lg transition-all hover:scale-105">
@@ -138,6 +138,70 @@
                 <i class="fas fa-file-download"></i>
                 <span data-i18n="download-cv">Download CV</span>
             </a>
+        </div>
+    </div>
+
+    <!-- Featured Projects: the 3 strongest pieces of work, chosen with Ahmed -->
+    <div class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="featured" style="max-width: 900px;">
+        <h2 class="card-text text-2xl font-bold mb-2 text-[#132144]" data-i18n="feat-title">Featured Projects</h2>
+        <p class="card-text text-gray-600 mb-6" data-i18n="feat-sub">Real tools and reports you can try, download or watch.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white/60 dark:bg-slate-800/60 rounded-xl overflow-hidden shadow-sm border border-white/30 flex flex-col">
+                <div class="relative">
+                    <img alt="Rasid" class="w-full h-44 object-cover object-top" src="py/2.jpg" loading="lazy"/>
+                    <span class="absolute top-3 start-3 bg-[#132144] text-white text-xs font-bold px-3 py-1 rounded-full shadow pointer-events-none">Python</span>
+                </div>
+                <div class="p-5 flex flex-col gap-3 flex-1">
+                    <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="f1-title"></h3>
+                    <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="f1-desc"></p>
+                    <div class="flex flex-wrap gap-2"><span class="tag text-[10px] px-2 py-1 rounded font-bold uppercase bg-blue-100 text-blue-800">Python</span><span class="tag text-[10px] px-2 py-1 rounded font-bold uppercase bg-purple-100 text-purple-800">Flask</span><span class="tag text-[10px] px-2 py-1 rounded font-bold uppercase bg-orange-100 text-orange-800">MySQL</span></div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <a href="python.html" class="inline-flex items-center gap-2 bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold px-4 py-2 rounded-full shadow transition-colors"><i class="fas fa-info-circle"></i><span data-i18n="f-details">Details</span></a>
+                        <a href="https://github.com/ahmedsalah-analyst/rasid" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold px-4 py-2 rounded-full shadow transition-colors"><i class="fab fa-github"></i><span data-i18n="btn-github">GitHub</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white/60 dark:bg-slate-800/60 rounded-xl overflow-hidden shadow-sm border border-white/30 flex flex-col">
+                <div class="relative">
+                    <img alt="Excel Invoice Merger" class="w-full h-44 object-cover object-top" src="py/3.png" loading="lazy"/>
+                    <span class="absolute top-3 start-3 bg-[#132144] text-white text-xs font-bold px-3 py-1 rounded-full shadow pointer-events-none">Python</span>
+                </div>
+                <div class="p-5 flex flex-col gap-3 flex-1">
+                    <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="f2-title"></h3>
+                    <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="f2-desc"></p>
+                    <div class="flex flex-wrap gap-2"><span class="tag text-[10px] px-2 py-1 rounded font-bold uppercase bg-blue-100 text-blue-800">Python</span><span class="tag text-[10px] px-2 py-1 rounded font-bold uppercase bg-green-100 text-green-800">pandas</span><span class="tag text-[10px] px-2 py-1 rounded font-bold uppercase bg-yellow-100 text-yellow-800">Streamlit</span></div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <a href="https://excel-invoice-merger.streamlit.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold px-4 py-2 rounded-full shadow transition-colors"><i class="fas fa-play"></i><span data-i18n="btn-demo">Live Demo</span></a>
+                        <a href="https://github.com/ahmedsalah-analyst/excel-invoice-merger" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold px-4 py-2 rounded-full shadow transition-colors"><i class="fab fa-github"></i><span data-i18n="btn-github">GitHub</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white/60 dark:bg-slate-800/60 rounded-xl overflow-hidden shadow-sm border border-white/30 flex flex-col">
+                <div class="relative">
+                    <button type="button" class="feat-video relative block w-full group" data-video="power-bi/videos/project-costs.mp4" aria-label="Play video"><img alt="Project Cost Control" class="w-full h-44 object-cover object-top" src="power-bi/images/project-costs.png" loading="lazy"/><span class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors"><span class="w-14 h-14 rounded-full bg-white/90 text-[#A64641] flex items-center justify-center text-xl shadow-lg"><i class="fas fa-play ms-1"></i></span></span></button>
+                    <span class="absolute top-3 start-3 bg-[#A64641] text-white text-xs font-bold px-3 py-1 rounded-full shadow pointer-events-none">Power BI</span>
+                </div>
+                <div class="p-5 flex flex-col gap-3 flex-1">
+                    <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="f3-title"></h3>
+                    <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="f3-desc"></p>
+                    <div class="flex flex-wrap gap-2"><span class="tag text-[10px] px-2 py-1 rounded font-bold uppercase bg-yellow-100 text-yellow-800">Power BI</span><span class="tag text-[10px] px-2 py-1 rounded font-bold uppercase bg-orange-100 text-orange-800">DAX</span><span class="tag text-[10px] px-2 py-1 rounded font-bold uppercase bg-green-100 text-green-800">Cost Control</span></div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" class="feat-video inline-flex items-center gap-2 bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold px-4 py-2 rounded-full shadow transition-colors" data-video="power-bi/videos/project-costs.mp4"><i class="fas fa-play"></i><span data-i18n="f-video">Watch Demo</span></button>
+                        <a href="power-bi.html" class="inline-flex items-center gap-2 bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold px-4 py-2 rounded-full shadow transition-colors"><i class="fas fa-chart-bar"></i><span data-i18n="f-more-bi">All Reports</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video modal for the Power BI demo -->
+    <div id="video-modal" class="fixed inset-0 z-[300] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-6xl">
+            <button id="video-close" aria-label="Close"
+                    class="absolute -top-12 end-0 text-white text-3xl w-10 h-10 flex items-center justify-center hover:text-[#A64641] transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+            <video id="video-player" class="w-full max-h-[85vh] rounded-xl shadow-2xl bg-black" controls muted loop playsinline></video>
         </div>
     </div>
 
@@ -551,6 +615,14 @@
                 'ph-name': 'Your name', 'ph-contact': 'Email or WhatsApp number', 'ph-service': 'Choose a service',
                 'ph-message': 'Describe your project: what data you have and what you need...',
                 'btn-send': 'Send Request',
+                'feat-title': 'Featured Projects', 'feat-sub': 'Real tools and reports you can try, download or watch.',
+                'f1-title': 'Rasid: Company Data System',
+                'f1-desc': "A web system where a company's staff add and edit data safely: Excel uploads with every value checked, a log of every change with undo, and per-user permissions.",
+                'f2-title': 'Excel Invoice Merger',
+                'f2-desc': 'Merged 5,388 items from 219 scattered invoice sheets into one clean table in about 5 seconds, with an analysis dashboard. Try it online.',
+                'f3-title': 'Project Cost Control (Power BI)',
+                'f3-desc': 'Tracks contract value, net cost and change orders across 20 projects, and flags every project that spent over 90% of its contract.',
+                'f-details': 'Details', 'btn-github': 'GitHub', 'btn-demo': 'Live Demo', 'f-video': 'Watch Demo', 'f-more-bi': 'All Reports',
                 'services-pick': 'Tap one or more services, then send your request below.',
                 'q-selected': 'Selected:', 'q-none': 'No service selected yet. Tap the services you need above.',
                 'q-need-service': 'Please choose at least one service above.',
@@ -637,6 +709,14 @@
                 'ph-name': 'اسمك', 'ph-contact': 'البريد الإلكتروني أو رقم واتساب', 'ph-service': 'اختر الخدمة',
                 'ph-message': 'صف مشروعك: ما البيانات المتوفرة لديك وما الذي تحتاجه...',
                 'btn-send': 'إرسال الطلب',
+                'feat-title': 'مشاريع مميزة', 'feat-sub': 'أدوات وتقارير حقيقية تقدر تجرّبها أو تحمّلها أو تشاهدها.',
+                'f1-title': 'راصد: نظام إدارة بيانات الشركة',
+                'f1-desc': 'نظام ويب يتيح لموظفي الشركة إضافة البيانات وتعديلها بأمان: رفع ملفات Excel مع التحقق من كل قيمة، وسجل لكل تغيير مع إمكانية التراجع، وصلاحيات لكل مستخدم.',
+                'f2-title': 'دمج فواتير Excel',
+                'f2-desc': 'جمع 5,388 بنداً من 219 شيت فواتير متفرقة في جدول واحد نظيف خلال حوالي 5 ثوانٍ، مع داشبورد للتحليل. جرّبه أونلاين.',
+                'f3-title': 'مراقبة تكاليف المشاريع (Power BI)',
+                'f3-desc': 'متابعة قيمة العقود وصافي التكلفة والأوامر التغييرية لـ 20 مشروعاً، مع إبراز كل مشروع تجاوز 90% من قيمة عقده.',
+                'f-details': 'التفاصيل', 'btn-github': 'GitHub', 'btn-demo': 'جرّب الأداة', 'f-video': 'شاهد الفيديو', 'f-more-bi': 'كل التقارير',
                 'services-pick': 'اضغط على خدمة أو أكثر، ثم أرسل طلبك بالأسفل.',
                 'q-selected': 'اخترت:', 'q-none': 'لم تختر أي خدمة بعد. اضغط على الخدمات التي تحتاجها بالأعلى.',
                 'q-need-service': 'من فضلك اختر خدمة واحدة على الأقل بالأعلى.',
@@ -670,6 +750,18 @@
             renderPicked();
             setHeroWa();
         }
+
+        // ── FEATURED: Power BI demo video in a modal ───────────────
+        (function () {
+            const modal = document.getElementById('video-modal');
+            const player = document.getElementById('video-player');
+            const open = src => { player.src = src; modal.classList.remove('hidden'); modal.classList.add('flex'); player.play().catch(() => {}); };
+            const close = () => { player.pause(); player.removeAttribute('src'); player.load(); modal.classList.add('hidden'); modal.classList.remove('flex'); };
+            document.querySelectorAll('.feat-video').forEach(b => b.addEventListener('click', () => open(b.dataset.video)));
+            document.getElementById('video-close').addEventListener('click', close);
+            modal.addEventListener('click', e => { if (e.target === modal) close(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
+        })();
 
         // ── HERO WhatsApp button (ready message in the page language) ──
         function setHeroWa() {
