@@ -99,9 +99,11 @@
     <!-- Services Section -->
     <div class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="services" style="max-width: 900px;">
         <h2 class="card-text text-2xl font-bold mb-2 text-[#132144]" data-i18n="services-title">Services</h2>
-        <p class="card-text text-gray-600 mb-6" data-i18n="services-sub">What I can do for your business</p>
+        <p class="card-text text-gray-600 mb-1" data-i18n="services-sub">What I can do for your business</p>
+        <p class="card-text text-sm text-[#A64641] font-semibold mb-6" data-i18n="services-pick">Tap one or more services, then send your request below.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+            <div class="service-card relative cursor-pointer select-none bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3 transition-all" data-pick="excel" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="svc-check absolute top-3 end-3 w-6 h-6 rounded-md border-2 border-gray-300 bg-white/80 text-white text-xs flex items-center justify-center transition-colors"><i class="fas fa-check"></i></span>
                 <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-file-excel"></i></div>
                 <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-excel-title"></h3>
                 <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-excel-desc"></p>
@@ -110,7 +112,8 @@
                     <i class="fab fa-whatsapp me-1"></i> <span data-i18n="btn-hire">Hire me</span>
                 </a>
             </div>
-            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+            <div class="service-card relative cursor-pointer select-none bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3 transition-all" data-pick="powerbi" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="svc-check absolute top-3 end-3 w-6 h-6 rounded-md border-2 border-gray-300 bg-white/80 text-white text-xs flex items-center justify-center transition-colors"><i class="fas fa-check"></i></span>
                 <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-chart-bar"></i></div>
                 <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-powerbi-title"></h3>
                 <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-powerbi-desc"></p>
@@ -119,7 +122,8 @@
                     <i class="fab fa-whatsapp me-1"></i> <span data-i18n="btn-hire">Hire me</span>
                 </a>
             </div>
-            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+            <div class="service-card relative cursor-pointer select-none bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3 transition-all" data-pick="cleaning" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="svc-check absolute top-3 end-3 w-6 h-6 rounded-md border-2 border-gray-300 bg-white/80 text-white text-xs flex items-center justify-center transition-colors"><i class="fas fa-check"></i></span>
                 <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-broom"></i></div>
                 <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-cleaning-title"></h3>
                 <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-cleaning-desc"></p>
@@ -128,7 +132,8 @@
                     <i class="fab fa-whatsapp me-1"></i> <span data-i18n="btn-hire">Hire me</span>
                 </a>
             </div>
-            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+            <div class="service-card relative cursor-pointer select-none bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3 transition-all" data-pick="sql" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="svc-check absolute top-3 end-3 w-6 h-6 rounded-md border-2 border-gray-300 bg-white/80 text-white text-xs flex items-center justify-center transition-colors"><i class="fas fa-check"></i></span>
                 <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-database"></i></div>
                 <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-sql-title"></h3>
                 <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-sql-desc"></p>
@@ -137,7 +142,8 @@
                     <i class="fab fa-whatsapp me-1"></i> <span data-i18n="btn-hire">Hire me</span>
                 </a>
             </div>
-            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+            <div class="service-card relative cursor-pointer select-none bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3 transition-all" data-pick="python" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="svc-check absolute top-3 end-3 w-6 h-6 rounded-md border-2 border-gray-300 bg-white/80 text-white text-xs flex items-center justify-center transition-colors"><i class="fas fa-check"></i></span>
                 <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-robot"></i></div>
                 <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-python-title"></h3>
                 <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-python-desc"></p>
@@ -146,7 +152,8 @@
                     <i class="fab fa-whatsapp me-1"></i> <span data-i18n="btn-hire">Hire me</span>
                 </a>
             </div>
-            <div class="service-card bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
+            <div class="service-card relative cursor-pointer select-none bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3 transition-all" data-pick="other" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="svc-check absolute top-3 end-3 w-6 h-6 rounded-md border-2 border-gray-300 bg-white/80 text-white text-xs flex items-center justify-center transition-colors"><i class="fas fa-check"></i></span>
                 <div class="w-12 h-12 rounded-full bg-[#595BA5] text-white flex items-center justify-center text-xl"><i class="fas fa-lightbulb"></i></div>
                 <h3 class="card-text text-lg font-bold text-[#132144]" data-i18n="svc-other-title"></h3>
                 <p class="card-text text-sm text-gray-600 leading-relaxed flex-1" data-i18n="svc-other-desc"></p>
@@ -154,6 +161,34 @@
                    data-service="other" href="https://wa.me/201146433483" target="_blank" rel="noopener">
                     <i class="fab fa-whatsapp me-1"></i> <span data-i18n="btn-hire">Hire me</span>
                 </a>
+            </div>
+        </div>
+
+        <!-- Request a Quote (was its own card; merged here). The selected service cards above are sent with it. -->
+        <div id="quote" class="mt-8 pt-6 border-t border-white/40 scroll-mt-6">
+            <h3 class="card-text text-xl font-bold mb-1 text-[#132144]" data-i18n="quote-title">Request a Quote</h3>
+            <p class="card-text text-gray-600 mb-4" data-i18n="quote-sub">Tell me about your project and I'll get back to you.</p>
+            <p id="quote-selected" class="card-text text-sm font-semibold text-[#132144] mb-4"></p>
+            <form id="quote-form" action="https://formspree.io/f/mjgeyqaj" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input type="hidden" name="_subject" value="New quote request - Portfolio">
+                <input type="hidden" name="services" id="quote-services" value="">
+                <input type="text" name="name" required class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700" placeholder="Your name" data-i18n="ph-name">
+                <input type="text" name="contact" required class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700" placeholder="Email or WhatsApp number" data-i18n="ph-contact">
+                <textarea name="message" required rows="4" class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700 md:col-span-2"
+                          placeholder="Describe your project: what data you have and what you need..." data-i18n="ph-message"></textarea>
+                <p id="quote-status" class="md:col-span-2 text-sm font-bold text-[#A64641] hidden"></p>
+                <button type="submit" id="quote-btn"
+                        class="w-full bg-[#A64641] text-white py-3 rounded-lg hover:bg-[#595BA5] transition-colors duration-300 font-bold shadow-md hover:shadow-lg transform active:scale-95 disabled:opacity-60">
+                    <i class="fas fa-envelope me-2"></i><span data-i18n="btn-send">Send Request</span>
+                </button>
+                <button type="button" id="quote-wa"
+                        class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors duration-300 font-bold shadow-md hover:shadow-lg transform active:scale-95">
+                    <i class="fab fa-whatsapp me-2"></i><span data-i18n="btn-wa-send">Send on WhatsApp</span>
+                </button>
+            </form>
+            <div id="quote-thanks" class="hidden text-center py-8">
+                <div class="text-5xl text-green-500 mb-3"><i class="fas fa-check-circle"></i></div>
+                <p class="card-text text-xl font-bold text-[#132144]" data-i18n="q-thanks">Thank you! Your request has reached me. I'll get back to you soon.</p>
             </div>
         </div>
     </div>
@@ -312,31 +347,6 @@
                 <h3 class="card-text text-xl font-semibold text-[#132144] group-hover:text-[#A64641]">MySQL</h3>
             </a>
         </div>
-    </div>
-
-    <!-- Request a Quote Section -->
-    <div class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="quote" style="max-width: 900px;">
-        <h2 class="card-text text-2xl font-bold mb-2 text-[#132144]" data-i18n="quote-title">Request a Quote</h2>
-        <p class="card-text text-gray-600 mb-6" data-i18n="quote-sub">Tell me about your project and I'll get back to you.</p>
-        <form action="https://formspree.io/f/mjgeyqaj" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input type="hidden" name="_subject" value="New quote request - Portfolio">
-            <input type="text" name="name" required class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700" placeholder="Your name" data-i18n="ph-name">
-            <input type="text" name="contact" required class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700" placeholder="Email or WhatsApp number" data-i18n="ph-contact">
-            <select name="service" required class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700 md:col-span-2">
-                <option value="" disabled selected data-i18n="ph-service">Choose a service</option>
-                <option value="Excel Dashboards &amp; Automation" data-i18n="svc-excel-title"></option>
-                <option value="Power BI Reports" data-i18n="svc-powerbi-title"></option>
-                <option value="Data Cleaning &amp; Preparation" data-i18n="svc-cleaning-title"></option>
-                <option value="SQL Database Design" data-i18n="svc-sql-title"></option>
-                <option value="Python Automation" data-i18n="svc-python-title"></option>
-                <option value="Other" data-i18n="svc-other">Other</option>
-            </select>
-            <textarea name="message" required rows="4" class="w-full p-3 border border-gray-300 rounded-lg bg-white/70 backdrop-blur-md text-gray-700 md:col-span-2"
-                      placeholder="Describe your project: what data you have and what you need..." data-i18n="ph-message"></textarea>
-            <button type="submit"
-                    class="md:col-span-2 w-full bg-[#A64641] text-white py-3 rounded-lg hover:bg-[#595BA5] transition-colors duration-300 font-bold shadow-md hover:shadow-lg transform active:scale-95"
-                    data-i18n="btn-send">Send Request</button>
-        </form>
     </div>
 
     <!-- Review Section: visitors rate their experience (sent to e-mail via Formspree, NOT published automatically).
@@ -503,6 +513,13 @@
                 'ph-name': 'Your name', 'ph-contact': 'Email or WhatsApp number', 'ph-service': 'Choose a service',
                 'ph-message': 'Describe your project: what data you have and what you need...',
                 'btn-send': 'Send Request',
+                'services-pick': 'Tap one or more services, then send your request below.',
+                'q-selected': 'Selected:', 'q-none': 'No service selected yet. Tap the services you need above.',
+                'q-need-service': 'Please choose at least one service above.',
+                'btn-wa-send': 'Send on WhatsApp',
+                'q-thanks': "Thank you! Your request has reached me. I'll get back to you soon.",
+                'q-error': "Sorry, the request wasn't sent. Please try again or use WhatsApp.",
+                'wa-multi': "Hi Ahmed, I'm interested in: {services}.", 'wa-name': 'Name',
                 'nav-review': 'Rate My Work',
                 'rv-title': 'Rate Your Experience', 'rv-sub': 'Worked with me? Your opinion helps others decide.',
                 'rv-ph-role': 'Job title / company (optional)', 'rv-ph-rel': 'How do you know me?',
@@ -572,6 +589,13 @@
                 'ph-name': 'اسمك', 'ph-contact': 'البريد الإلكتروني أو رقم واتساب', 'ph-service': 'اختر الخدمة',
                 'ph-message': 'صف مشروعك: ما البيانات المتوفرة لديك وما الذي تحتاجه...',
                 'btn-send': 'إرسال الطلب',
+                'services-pick': 'اضغط على خدمة أو أكثر، ثم أرسل طلبك بالأسفل.',
+                'q-selected': 'اخترت:', 'q-none': 'لم تختر أي خدمة بعد. اضغط على الخدمات التي تحتاجها بالأعلى.',
+                'q-need-service': 'من فضلك اختر خدمة واحدة على الأقل بالأعلى.',
+                'btn-wa-send': 'أرسل على واتساب',
+                'q-thanks': 'شكراً لك! وصلني طلبك وسأتواصل معك قريباً.',
+                'q-error': 'عذراً، لم يتم إرسال الطلب. حاول مرة أخرى أو استخدم واتساب.',
+                'wa-multi': 'مرحباً أحمد، أنا مهتم بـ: {services}.', 'wa-name': 'الاسم',
                 'nav-review': 'قيّم تجربتك معي',
                 'rv-title': 'قيّم تجربتك معي', 'rv-sub': 'عملت معي؟ رأيك يساعد غيرك على اتخاذ القرار.',
                 'rv-ph-role': 'الوظيفة / الشركة (اختياري)', 'rv-ph-rel': 'ما علاقتك بي؟',
@@ -596,6 +620,7 @@
             currentLang = currentLang === 'en' ? 'ar' : 'en';
             applyLanguage(T, currentLang);
             updateHireLinks();
+            renderPicked();
         }
 
         // ── HIRE ME (WhatsApp with a ready message) ────────────────
@@ -607,6 +632,82 @@
                 a.href = 'https://wa.me/201146433483?text=' + encodeURIComponent(msg);
             });
         }
+
+        // ── PICK SERVICES + REQUEST A QUOTE (e-mail or WhatsApp) ──
+        const picked = new Set();
+        const svcName = (svc, lang) => T[lang][svc === 'other' ? 'svc-other' : 'svc-' + svc + '-title'];
+
+        function renderPicked() {
+            const t = T[currentLang];
+            const el = document.getElementById('quote-selected');
+            const order = [...document.querySelectorAll('[data-pick]')].map(c => c.dataset.pick).filter(v => picked.has(v));
+            el.textContent = order.length
+                ? t['q-selected'] + ' ' + order.map(v => svcName(v, currentLang)).join(currentLang === 'ar' ? '، ' : ', ')
+                : t['q-none'];
+            document.getElementById('quote-services').value = order.map(v => svcName(v, 'en')).join(', ');
+            return order;
+        }
+        function showQuoteStatus(key) {
+            const st = document.getElementById('quote-status');
+            st.setAttribute('data-i18n', key);
+            st.textContent = T[currentLang][key];
+            st.classList.remove('hidden');
+        }
+        function needService() {
+            showQuoteStatus('q-need-service');
+            document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+        }
+        document.querySelectorAll('[data-pick]').forEach(card => {
+            const toggle = () => {
+                const v = card.dataset.pick;
+                picked.has(v) ? picked.delete(v) : picked.add(v);
+                const on = picked.has(v);
+                card.setAttribute('aria-checked', on);
+                card.classList.toggle('ring-2', on);
+                card.classList.toggle('ring-[#A64641]', on);
+                const box = card.querySelector('.svc-check');
+                box.classList.toggle('bg-[#A64641]', on);
+                box.classList.toggle('border-[#A64641]', on);
+                box.classList.toggle('bg-white/80', !on);
+                box.classList.toggle('border-gray-300', !on);
+                document.getElementById('quote-status').classList.add('hidden');
+                renderPicked();
+            };
+            card.addEventListener('click', e => { if (!e.target.closest('a')) toggle(); });   // the card's own WhatsApp button keeps working
+            card.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+        });
+
+        document.getElementById('quote-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const form = e.target;
+            if (!renderPicked().length) { needService(); return; }
+            const btn = document.getElementById('quote-btn');
+            btn.disabled = true;
+            try {
+                const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+                if (!res.ok) throw new Error(res.status);
+                form.classList.add('hidden');
+                document.getElementById('quote-selected').classList.add('hidden');
+                document.getElementById('quote-thanks').classList.remove('hidden');
+            } catch (err) {
+                showQuoteStatus('q-error');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById('quote-wa').addEventListener('click', () => {
+            const order = renderPicked();
+            if (!order.length) { needService(); return; }
+            const t = T[currentLang];
+            const form = document.getElementById('quote-form');
+            const list = order.map(v => svcName(v, currentLang)).join(currentLang === 'ar' ? '، ' : ', ');
+            let msg = t['wa-multi'].replace('{services}', list);
+            const name = form.elements.name.value.trim(), note = form.elements.message.value.trim();
+            if (name) msg += '\n' + t['wa-name'] + ': ' + name;
+            if (note) msg += '\n\n' + note;
+            window.open('https://wa.me/201146433483?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        });
 
         // ── REVIEW FORM (stars + send without leaving the page) ────
         (function () {
@@ -740,6 +841,7 @@
         // ── INIT ───────────────────────────────────────────────────
         window.addEventListener('DOMContentLoaded', () => {
             applyLanguage(T, currentLang);
+            renderPicked();
             updateHireLinks();
             getRealVisits();
             updateDisplay();
