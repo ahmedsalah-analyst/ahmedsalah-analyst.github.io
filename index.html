@@ -658,10 +658,10 @@
         })();
 
         // ── VISITOR COUNTER ────────────────────────────────────────
-        // New counter (the old one is also hit by a copied version of this site).
-        // PREVIOUS_VISITS = the real total from the old counter, so counting continues from it.
-        const COUNTER_URL = 'https://api.counterapi.dev/v1/ahmed_salah_portfolio/visits/up';
-        const PREVIOUS_VISITS = 1452;
+        // Abacus counter (counterapi.dev v1 was shut down). It was created at 1476, so the
+        // first visit showed 1477. Each page load adds 1 and returns the new total.
+        // The admin key to reset it is in _originals/visitor-counter-admin-key.txt (not published).
+        const COUNTER_URL = 'https://abacus.jasoncameron.dev/hit/ahmedsalah-analyst-portfolio/visits';
 
         async function getRealVisits() {
             const el = document.getElementById('visitor-count');
@@ -669,8 +669,8 @@
                 const res = await fetch(COUNTER_URL);
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
-                if (typeof data.count !== 'number') throw new Error('Bad response');
-                const total = data.count + PREVIOUS_VISITS;
+                if (typeof data.value !== 'number') throw new Error('Bad response');
+                const total = data.value;
                 let start = 0;
                 const timer = setInterval(() => {
                     start += Math.ceil(total / 50);
