@@ -482,50 +482,25 @@
         </div>
     </div>
 
-    <!-- Testimonials Section. NOTE: the 3 quotes below are PLACEHOLDERS, not real people.
-         Replace them with real reviews (or add "hidden" to the div below) before publishing. -->
+    <!-- Testimonials Section: real reviews only (sent through the review form, with consent to publish).
+         When a 2nd review arrives, copy Testimonial 1 and change the grid back to md:grid-cols-2 / md:grid-cols-3. -->
     <div class="glass-card container mx-auto p-6 bg-white/70 backdrop-blur-md border border-white/20 rounded-lg shadow-md mt-6" id="testimonials" style="max-width: 900px;">
         <h2 class="card-text text-2xl font-bold mb-8 text-[#132144]" data-i18n="testimonials-title">What People Say</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 gap-6 max-w-3xl mx-auto">
 
             <!-- Testimonial 1: REAL — sent through the review form on 2026-12-22 (5/5, consent to publish: yes) -->
             <div class="bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-12 h-12 rounded-full bg-[#595BA5] flex items-center justify-center text-white font-bold text-lg flex-shrink-0">N</div>
                     <div>
-                        <p class="card-text font-bold text-[#132144] text-sm" data-i18n="t1-name">Mohamed A.</p>
-                        <p class="text-gray-500 text-xs" data-i18n="t1-role">Manager, P Zone</p>
+                        <p class="card-text font-bold text-[#132144] text-sm" data-i18n="t1-name">Nada Mohamed</p>
+                        <p class="text-gray-500 text-xs" data-i18n="t1-role">Team Leader – Alfa Scan Radiology Center</p>
                     </div>
                 </div>
                 <div class="text-yellow-400 text-sm">★★★★★</div>
                 <p class="card-text text-gray-600 text-sm italic leading-relaxed whitespace-pre-line text-left" dir="ltr" data-i18n="t1-quote"></p>
             </div>
 
-            <!-- Testimonial 2 -->
-            <div class="bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-full bg-[#A64641] flex items-center justify-center text-white font-bold text-lg flex-shrink-0">S</div>
-                    <div>
-                        <p class="card-text font-bold text-[#132144] text-sm" data-i18n="t2-name">Sara K.</p>
-                        <p class="text-gray-500 text-xs" data-i18n="t2-role">HR Supervisor, Alfascan</p>
-                    </div>
-                </div>
-                <div class="text-yellow-400 text-sm">★★★★★</div>
-                <p class="card-text text-gray-600 text-sm italic leading-relaxed" data-i18n="t2-quote">"Great team player with strong analytical skills. His Excel dashboards saved us hours every week."</p>
-            </div>
-
-            <!-- Testimonial 3 -->
-            <div class="bg-white/60 dark:bg-slate-800/60 rounded-xl p-5 shadow-sm border border-white/30 flex flex-col gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-full bg-[#74B3AB] flex items-center justify-center text-white font-bold text-lg flex-shrink-0">A</div>
-                    <div>
-                        <p class="card-text font-bold text-[#132144] text-sm" data-i18n="t3-name">Ahmed R.</p>
-                        <p class="text-gray-500 text-xs" data-i18n="t3-role">Senior Accountant</p>
-                    </div>
-                </div>
-                <div class="text-yellow-400 text-sm">★★★★★</div>
-                <p class="card-text text-gray-600 text-sm italic leading-relaxed" data-i18n="t3-quote">"His Power BI reports gave us clear visibility into our financials. Highly recommended."</p>
-            </div>
 
         </div>
     </div>
@@ -684,10 +659,6 @@
                 'nav-testimonials': 'What People Say', 'testimonials-title': 'What People Say',
                 't1-name': 'Nada Mohamed', 't1-role': 'Team Leader – Alfa Scan Radiology Center (my direct manager)',
                 't1-quote': '"I had the pleasure of working with him at Alfa Scan Radiology Center, where I was his Team Leader. He is a dedicated and quick learner with strong problem-solving skills and excellent teamwork abilities.\n\nWhat truly sets him apart is his commitment to continuous self-development and acquiring new knowledge, particularly his initiative to learn programming and apply his technical knowledge to improve work processes and develop practical solutions.\n\nHis enthusiasm for learning, proactive mindset, and commitment to growth make him a valuable asset to any team. I would gladly recommend him."',
-                't2-name': 'Sara K.', 't2-role': 'HR Supervisor, Alfascan',
-                't2-quote': '"Great team player with strong analytical skills. His Excel dashboards saved us hours every week."',
-                't3-name': 'Ahmed R.', 't3-role': 'Senior Accountant',
-                't3-quote': '"His Power BI reports gave us clear visibility into our financials. Highly recommended."',
             },
             ar: {
                 'hero-hello': 'مرحباً، أنا', 'hero-title': 'محلل بيانات مالي',
@@ -779,10 +750,6 @@
                 'nav-testimonials': 'آراء الناس', 'testimonials-title': 'آراء الناس',
                 't1-name': 'ندى محمد', 't1-role': 'قائد فريق – مركز ألفا سكان للأشعة (مديرتي المباشرة)',
                 't1-quote': '"I had the pleasure of working with him at Alfa Scan Radiology Center, where I was his Team Leader. He is a dedicated and quick learner with strong problem-solving skills and excellent teamwork abilities.\n\nWhat truly sets him apart is his commitment to continuous self-development and acquiring new knowledge, particularly his initiative to learn programming and apply his technical knowledge to improve work processes and develop practical solutions.\n\nHis enthusiasm for learning, proactive mindset, and commitment to growth make him a valuable asset to any team. I would gladly recommend him."',
-                't2-name': 'سارة ك.', 't2-role': 'مشرفة HR، الفاسكان',
-                't2-quote': '"لاعب فريق رائع بمهارات تحليلية قوية. لوحات Excel وفّرت علينا ساعات كل أسبوع."',
-                't3-name': 'أحمد ر.', 't3-role': 'محاسب أول',
-                't3-quote': '"تقارير Power BI أعطتنا رؤية واضحة لأموالنا. أنصح به بشدة."',
             }
         };
 
