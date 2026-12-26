@@ -60,12 +60,31 @@
             <img src="home/excel-logo.jpg" alt="Excel" class="w-20 h-20 rounded-full shadow-md object-cover">
             <div class="flex-1">
                 <h1 class="text-3xl md:text-4xl font-bold text-[#132144] dark:text-slate-100 mb-2" data-i18n="page-title">Excel Projects</h1>
-                <p class="text-gray-600 dark:text-slate-300 text-lg" data-i18n="page-intro">Excel templates and tools for accounting, sales and staff management. View them online or download and try them yourself.</p>
+                <p class="text-gray-600 dark:text-slate-300 text-lg" data-i18n="page-intro">Excel templates and tools for accounting, sales, clinics and staff management. View them online or download and try them yourself.</p>
             </div>
-            <span class="bg-[#A64641] text-white font-bold px-5 py-2 rounded-full shadow whitespace-nowrap" data-i18n="page-count">5 projects</span>
+            <span class="bg-[#A64641] text-white font-bold px-5 py-2 rounded-full shadow whitespace-nowrap" data-i18n="page-count">6 projects</span>
         </section>
 
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
+
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col">
+                <img alt="Clinic Booking System" class="w-full h-48 object-cover" src="excel/clinic-booking.jpg" loading="lazy"/>
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.xlsm</span>
+                <div class="p-6 flex flex-col flex-1">
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj6-title">Clinic Booking System</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj6-desc">Arabic booking system for a multi-specialty clinic: appointments or queue numbers, patients, payments, doctor shares, a dashboard, thermal receipts and auto backup.</p>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="excel/clinic-booking-guide.pdf" target="_blank">
+                        <i class="fas fa-book-open me-2"></i> <span data-i18n="btn-guide">User Guide</span>
+                    </a>
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="excel/clinic-booking.xlsm" download>
+                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-download">Download</span>
+                    </a>
+                    </div>
+                </div>
+            </div>
 
             <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col">
                 <img alt="Accountant Project" class="w-full h-48 object-cover" src="excel/accountant.png" loading="lazy"/>
@@ -190,7 +209,7 @@
     <script>
         const T = {
             en: {
-                'page-intro': 'Excel templates and tools for accounting, sales and staff management. View them online or download and try them yourself.', 'page-count': '5 projects',
+                'page-intro': 'Excel templates and tools for accounting, sales, clinics and staff management. View them online or download and try them yourself.', 'page-count': '6 projects',
                 'cta-title': 'Like what you see?', 'cta-line': 'I can build an Excel tool like this for your business.',
                 'cta-hire': 'Hire Me', 'cta-wa': 'WhatsApp Me', 'wa-msg': "Hi Ahmed, I saw your Excel projects and would like to talk about a project.",
                 'back-btn': 'Home', 'page-title': 'Excel Projects',
@@ -200,9 +219,11 @@
                 'proj3-title': 'VBA Macro Automation', 'proj3-desc': 'Custom Macro to automate value swapping between specific cell ranges.',
                 'proj4-title': 'Revenue Tracker', 'proj4-desc': 'Professional sales sheet for detailed tracking of revenues and expenses.',
                 'proj5-title': 'Workforce Tracker', 'proj5-desc': 'System for staff attendance and daily labor requirement calculations.',
+                'proj6-title': 'Clinic Booking System', 'proj6-desc': 'Arabic booking system for a multi-specialty clinic: appointments or queue numbers, patients, payments, doctor shares, a dashboard, thermal receipts and auto backup.',
+                'btn-guide': 'User Guide',
             },
             ar: {
-                'page-intro': 'قوالب وأدوات Excel للمحاسبة والمبيعات وإدارة الموظفين. شاهدها أونلاين أو حمّلها وجرّبها بنفسك.', 'page-count': '5 مشاريع',
+                'page-intro': 'قوالب وأدوات Excel للمحاسبة والمبيعات والعيادات وإدارة الموظفين. شاهدها أونلاين أو حمّلها وجرّبها بنفسك.', 'page-count': '6 مشاريع',
                 'cta-title': 'أعجبك العمل؟', 'cta-line': 'أستطيع أن أصمم لك أداة Excel مثلها خصيصاً لعملك.',
                 'cta-hire': 'اطلب الخدمة', 'cta-wa': 'تواصل عبر واتساب', 'wa-msg': 'مرحباً أحمد، شاهدت مشاريع Excel على موقعك وأود التحدث معك عن مشروع.',
                 'back-btn': 'الرئيسية', 'page-title': 'مشاريع Excel',
@@ -212,6 +233,8 @@
                 'proj3-title': 'أتمتة VBA Macro', 'proj3-desc': 'ماكرو مخصص لأتمتة تبديل القيم بين نطاقات الخلايا.',
                 'proj4-title': 'متتبع الإيرادات', 'proj4-desc': 'جدول مبيعات احترافي لتتبع الإيرادات والمصروفات.',
                 'proj5-title': 'متتبع القوى العاملة', 'proj5-desc': 'نظام لتتبع حضور الموظفين واحتياجات العمل اليومية.',
+                'proj6-title': 'نظام حجز العيادات', 'proj6-desc': 'نظام حجز عربي لمجمّع عيادات: مواعيد أو أرقام دور، المرضى، المدفوعات، نصيب الدكاترة، داشبورد، إيصال حراري ونسخ احتياطي تلقائي.',
+                'btn-guide': 'دليل الاستخدام',
             }
         };
 
