@@ -62,7 +62,7 @@
                 <h1 class="text-3xl md:text-4xl font-bold text-[#132144] dark:text-slate-100 mb-2" data-i18n="page-title">Power BI Reports</h1>
                 <p class="text-gray-600 dark:text-slate-300 text-lg" data-i18n="page-intro">Interactive Power BI dashboards with data modeling and DAX. Watch the demo videos or download the report files.</p>
             </div>
-            <span class="bg-[#A64641] text-white font-bold px-5 py-2 rounded-full shadow whitespace-nowrap" data-i18n="page-count">7 reports</span>
+            <span class="bg-[#A64641] text-white font-bold px-5 py-2 rounded-full shadow whitespace-nowrap" data-i18n="page-count">8 reports</span>
         </section>
 
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
@@ -200,6 +200,26 @@
                 </div>
             </div>
 
+
+            <!-- Subcontractor certificates (video: add data-video="power-bi/videos/subcontractors.mp4" to the img when it is ready) -->
+            <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col">
+                <img alt="Subcontractor Certificates Dashboard" class="w-full h-48 object-cover object-top" src="power-bi/images/subcontractors.png" loading="lazy"/>
+                <span class="absolute top-3 start-3 z-10 bg-[#132144]/90 text-white text-xs font-bold px-2 py-1 rounded shadow pointer-events-none">.pbix</span>
+                <div class="p-6 flex flex-col flex-1">
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj8-title">Subcontractor Certificates</h2>
+                    <p class="card-desc text-gray-600 text-sm" data-i18n="proj8-desc"></p>
+                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
+                        <a class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="https://app.powerbi.com/reportEmbed?reportId=1cb8aaba-42d4-451b-971f-4b8f3dc28ea1&autoAuth=true&ctid=1158e2d5-dc24-41ad-abce-62841076dbde" target="_blank">
+                        <i class="fas fa-external-link-alt me-2"></i> <span data-i18n="btn-view">View Report</span>
+                    </a>
+                        <a class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                       href="power-bi/files/subcontractors.pbix" download>
+                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-download">Download .pbix</span>
+                    </a>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Call to action -->
@@ -239,7 +259,7 @@
     <script>
         const T = {
             en: {
-                'page-intro': 'Interactive Power BI dashboards with data modeling and DAX. Watch the demo videos or download the report files.', 'page-count': '7 reports',
+                'page-intro': 'Interactive Power BI dashboards with data modeling and DAX. Watch the demo videos or download the report files.', 'page-count': '8 reports',
                 'cta-title': 'Like what you see?', 'cta-line': 'I can build a Power BI report like this for your data.',
                 'cta-hire': 'Hire Me', 'cta-wa': 'WhatsApp Me', 'wa-msg': "Hi Ahmed, I saw your Power BI projects and would like to talk about a project.",
                 'back-btn': 'Home', 'page-title': 'Power BI Reports',
@@ -251,9 +271,10 @@
                 'proj5-title': 'Call Center Voice Report', 'proj5-desc': 'Tracking Service Level, PCA, and call volume across different time periods.',
                 'proj6-title': 'Project Cost Control', 'proj6-desc': 'Tracks contract value, net cost and change orders across 20 projects, flagging projects that spent over 90% of their contract.',
                 'proj7-title': 'Vehicle Business P&L', 'proj7-desc': 'Revenue, expenses and cumulative profit of a vehicle investment, with a revenue-to-profit waterfall and a toggle between personal share and the whole business.',
+                'proj8-title': 'Subcontractor Certificates', 'proj8-desc': 'Tracks subcontractor certificates: contract value, work done, deductions, net payable and the remaining balance of every contract, with spend alerts (green / yellow / red), taxes, a timeline and a certificate-by-certificate comparison.',
             },
             ar: {
-                'page-intro': 'لوحات Power BI تفاعلية مع نمذجة البيانات و DAX. شاهد فيديوهات العرض أو حمّل ملفات التقارير.', 'page-count': '7 تقارير',
+                'page-intro': 'لوحات Power BI تفاعلية مع نمذجة البيانات و DAX. شاهد فيديوهات العرض أو حمّل ملفات التقارير.', 'page-count': '8 تقارير',
                 'cta-title': 'أعجبك العمل؟', 'cta-line': 'أستطيع أن أبني لك تقرير Power BI مثله لبياناتك.',
                 'cta-hire': 'اطلب الخدمة', 'cta-wa': 'تواصل عبر واتساب', 'wa-msg': 'مرحباً أحمد، شاهدت مشاريع Power BI على موقعك وأود التحدث معك عن مشروع.',
                 'back-btn': 'الرئيسية', 'page-title': 'تقارير Power BI',
@@ -265,6 +286,7 @@
                 'proj5-title': 'تقرير مركز الاتصالات', 'proj5-desc': 'تتبع مستوى الخدمة وحجم المكالمات عبر فترات زمنية مختلفة.',
                 'proj6-title': 'مراقبة تكاليف المشاريع', 'proj6-desc': 'متابعة قيمة العقود وصافي التكلفة والأوامر التغييرية لـ 20 مشروعاً، مع إبراز المشاريع التي تجاوز إنفاقها 90% من قيمة العقد.',
                 'proj7-title': 'أرباح وخسائر مشروع مركبة', 'proj7-desc': 'الإيرادات والمصروفات والربح التراكمي لاستثمار في مركبة، مع مخطط من الإيراد إلى الربح وإمكانية العرض كحصة شخصية أو للمشروع كاملاً.',
+                'proj8-title': 'مستخلصات مقاولي الباطن', 'proj8-desc': 'متابعة مستخلصات مقاولي الباطن: قيمة العقد والأعمال والخصومات والصافي للمقاول والمتبقي من كل عقد، مع تنبيهات لنسبة الصرف (أخضر / أصفر / أحمر)، والضرائب، والزمن، ومقارنة المستخلصات.',
             }
         };
 
