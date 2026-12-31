@@ -63,28 +63,128 @@
                 <h1 class="text-3xl md:text-4xl font-bold text-[#132144] dark:text-slate-100 mb-2" data-i18n="page-title">MySQL Projects</h1>
                 <p class="text-gray-600 dark:text-slate-300 text-lg" data-i18n="page-intro">Relational database design with an ERD and ready-to-run SQL.</p>
             </div>
-            <span class="bg-[#A64641] text-white font-bold px-5 py-2 rounded-full shadow whitespace-nowrap" data-i18n="page-count">1 project</span>
+            <span class="bg-[#A64641] text-white font-bold px-5 py-2 rounded-full shadow whitespace-nowrap" data-i18n="page-count">2 projects</span>
         </section>
 
-        <section class="flex justify-center w-full max-w-6xl">
+        <section class="flex flex-col items-center gap-8 w-full max-w-6xl">
 
-            <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col">
-                <img alt="Cost Control Project" class="w-full h-52 object-cover" src="mysql/erd.jpg" loading="lazy"/>
-                <div class="p-6 flex flex-col flex-1">
-                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj1-title">Cost Control System</h2>
-                    <p class="card-desc text-gray-600 text-sm leading-relaxed mb-4" data-i18n="proj1-desc">
-                        Architecture of a comprehensive cost control database. Includes 5 relational tables optimized for financial tracking.
-                    </p>
-                    <div class="flex gap-2">
-                        <span class="badge-sql text-[10px] bg-[#132144]/10 text-[#132144] px-2 py-1 rounded font-bold uppercase">SQL</span>
-                        <span class="badge-db text-[10px] bg-[#A64641]/10 text-[#A64641] px-2 py-1 rounded font-bold uppercase">Database Design</span>
+            <!-- barbar: barber-shop booking DB, shown with fake data.
+                 Images and SQL are made from a temp copy by scratchpad scripts (gen_erd.py, gen_shots.py, build_sql.py). -->
+            <div class="w-full bg-white/95 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col lg:flex-row">
+                <div class="lg:w-7/12 bg-[#f4f5fa] p-3 flex flex-col gap-2">
+                    <button type="button" class="block w-full cursor-zoom-in" onclick="openShots('barbar', 0)" aria-label="ERD">
+                        <img src="mysql/images/barbar-erd.jpg" alt="barbar ERD" class="w-full rounded-lg shadow" loading="lazy"/>
+                    </button>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" class="shot-thumb text-center" onclick="openShots('barbar', 1)">
+                            <img src="mysql/images/barbar-guard.jpg" alt="Triggers" class="w-full h-20 object-cover object-top rounded-md shadow border border-white" loading="lazy"/>
+                            <span class="block text-xs font-bold text-[#132144] mt-1" data-i18n="thumb1">Triggers</span>
+                        </button>
+                        <button type="button" class="shot-thumb text-center" onclick="openShots('barbar', 2)">
+                            <img src="mysql/images/barbar-pay.jpg" alt="Monthly pay" class="w-full h-20 object-cover object-top rounded-md shadow border border-white" loading="lazy"/>
+                            <span class="block text-xs font-bold text-[#132144] mt-1" data-i18n="thumb2">Monthly pay</span>
+                        </button>
+                        <button type="button" class="shot-thumb text-center" onclick="openShots('barbar', 3)">
+                            <img src="mysql/images/barbar-notify.jpg" alt="Who to call" class="w-full h-20 object-cover object-top rounded-md shadow border border-white" loading="lazy"/>
+                            <span class="block text-xs font-bold text-[#132144] mt-1" data-i18n="thumb3">Who to call</span>
+                        </button>
                     </div>
-                    <div class="card-actions flex flex-wrap gap-2 pt-4 mt-auto">
-                        <a class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                </div>
+                <div class="lg:w-5/12 p-6 flex flex-col">
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj2-title">Barber Shop Booking Database (barbar)</h2>
+                    <p class="card-desc text-gray-600 text-sm leading-relaxed mb-3" data-i18n="proj2-desc"></p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="badge-sql text-[11px] bg-[#132144]/10 text-[#132144] px-2 py-1 rounded font-bold" data-i18n="b-tables">8 tables</span>
+                        <span class="badge-sql text-[11px] bg-[#132144]/10 text-[#132144] px-2 py-1 rounded font-bold">4 Views</span>
+                        <span class="badge-db text-[11px] bg-[#A64641]/10 text-[#A64641] px-2 py-1 rounded font-bold">8 Triggers</span>
+                        <span class="badge-db text-[11px] bg-[#A64641]/10 text-[#A64641] px-2 py-1 rounded font-bold" data-i18n="b-data">3,666 fake bookings</span>
+                    </div>
+                    <h3 class="card-title text-base font-bold mb-2 text-[#132144]" data-i18n="guard-title">What the database prevents on its own</h3>
+                    <ul class="card-desc text-gray-600 text-sm space-y-1.5">
+                        <li class="flex gap-2"><i class="fas fa-shield-alt text-[#A64641] mt-1"></i><span data-i18n="guard1"></span></li>
+                        <li class="flex gap-2"><i class="fas fa-shield-alt text-[#A64641] mt-1"></i><span data-i18n="guard2"></span></li>
+                        <li class="flex gap-2"><i class="fas fa-shield-alt text-[#A64641] mt-1"></i><span data-i18n="guard3"></span></li>
+                        <li class="flex gap-2"><i class="fas fa-shield-alt text-[#A64641] mt-1"></i><span data-i18n="guard4"></span></li>
+                        <li class="flex gap-2"><i class="fas fa-shield-alt text-[#A64641] mt-1"></i><span data-i18n="guard5"></span></li>
+                        <li class="flex gap-2"><i class="fas fa-shield-alt text-[#A64641] mt-1"></i><span data-i18n="guard6"></span></li>
+                    </ul>
+                    <div class="card-actions flex flex-wrap gap-2 pt-5 mt-auto">
+                        <button type="button" class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 whitespace-nowrap inline-flex items-center justify-center gap-1"
+                            onclick="openShots('barbar', 1)">
+                        <i class="fas fa-images me-2"></i> <span data-i18n="btn-shots">See Examples</span>
+                    </button>
+                        <a class="bg-[#595BA5] hover:bg-[#132144] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 whitespace-nowrap inline-flex items-center justify-center gap-1"
+                       href="mysql/files/barbar-demo.sql" download>
+                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-dl-demo">Download SQL + Data</span>
+                    </a>
+                        <button class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 whitespace-nowrap inline-flex items-center justify-center gap-1"
+                            onclick="copyCodeFromFile('./mysql/files/barbar-schema.sql', this)">
+                        <i class="fas fa-copy me-2"></i>
+                        <span class="copy-text" data-i18n="btn-copy">Copy Code</span>
+                    </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cost control: the design is mysql/cost-control.sql (unchanged); images and the demo file come from a temp copy
+                 with fake data (scratchpad cc_fake.py, cc_erd.py, cc_shots.py, cc_build.py). The old picture mysql/erd.jpg is kept. -->
+            <div class="w-full bg-white/95 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden project-card border border-white/20 flex flex-col lg:flex-row">
+                <div class="lg:w-7/12 bg-[#f4f5fa] p-3 flex flex-col gap-2">
+                    <button type="button" class="block w-full cursor-zoom-in" onclick="openShots('cc', 0)" aria-label="ERD">
+                        <img src="mysql/images/cost-control-erd.jpg" alt="Cost Control ERD" class="w-full rounded-lg shadow" loading="lazy"/>
+                    </button>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" class="shot-thumb text-center" onclick="openShots('cc', 1)">
+                            <img src="mysql/images/cost-control-guard.jpg" alt="Constraints" class="w-full h-20 object-cover object-top rounded-md shadow border border-white" loading="lazy"/>
+                            <span class="block text-xs font-bold text-[#132144] mt-1" data-i18n="cc-thumb1">Data rules</span>
+                        </button>
+                        <button type="button" class="shot-thumb text-center" onclick="openShots('cc', 2)">
+                            <img src="mysql/images/cost-control-variance.jpg" alt="Variance report" class="w-full h-20 object-cover object-top rounded-md shadow border border-white" loading="lazy"/>
+                            <span class="block text-xs font-bold text-[#132144] mt-1" data-i18n="cc-thumb2">Monthly variance</span>
+                        </button>
+                        <button type="button" class="shot-thumb text-center" onclick="openShots('cc', 3)">
+                            <img src="mysql/images/cost-control-year.jpg" alt="Year by department" class="w-full h-20 object-cover object-top rounded-md shadow border border-white" loading="lazy"/>
+                            <span class="block text-xs font-bold text-[#132144] mt-1" data-i18n="cc-thumb3">Year by department</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:w-5/12 p-6 flex flex-col">
+                    <h2 class="card-title text-xl font-bold mb-2 text-[#132144]" data-i18n="proj1-title">Cost Control System</h2>
+                    <p class="card-desc text-gray-600 text-sm leading-relaxed mb-3" data-i18n="proj1-desc">
+                        A MySQL 8 database that compares the monthly budget of every department and cost category with what was actually spent.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="badge-sql text-[11px] bg-[#132144]/10 text-[#132144] px-2 py-1 rounded font-bold" data-i18n="cc-b-tables">5 tables</span>
+                        <span class="badge-sql text-[11px] bg-[#132144]/10 text-[#132144] px-2 py-1 rounded font-bold">SQL</span>
+                        <span class="badge-db text-[11px] bg-[#A64641]/10 text-[#A64641] px-2 py-1 rounded font-bold uppercase">Database Design</span>
+                        <span class="badge-db text-[11px] bg-[#A64641]/10 text-[#A64641] px-2 py-1 rounded font-bold" data-i18n="cc-b-data">1,310 fake costs</span>
+                    </div>
+                    <h3 class="card-title text-base font-bold mb-2 text-[#132144]" data-i18n="cc-what-title">What it answers</h3>
+                    <ul class="card-desc text-gray-600 text-sm space-y-1.5">
+                        <li class="flex gap-2"><i class="fas fa-chart-line text-[#132144] mt-1"></i><span data-i18n="cc-what1"></span></li>
+                        <li class="flex gap-2"><i class="fas fa-chart-line text-[#132144] mt-1"></i><span data-i18n="cc-what2"></span></li>
+                        <li class="flex gap-2"><i class="fas fa-chart-line text-[#132144] mt-1"></i><span data-i18n="cc-what3"></span></li>
+                    </ul>
+                    <h3 class="card-title text-base font-bold mt-4 mb-2 text-[#132144]" data-i18n="cc-guard-title">Rules the database enforces</h3>
+                    <ul class="card-desc text-gray-600 text-sm space-y-1.5">
+                        <li class="flex gap-2"><i class="fas fa-shield-alt text-[#A64641] mt-1"></i><span data-i18n="cc-guard1"></span></li>
+                        <li class="flex gap-2"><i class="fas fa-shield-alt text-[#A64641] mt-1"></i><span data-i18n="cc-guard2"></span></li>
+                        <li class="flex gap-2"><i class="fas fa-shield-alt text-[#A64641] mt-1"></i><span data-i18n="cc-guard3"></span></li>
+                    </ul>
+                    <div class="card-actions flex flex-wrap gap-2 pt-5 mt-auto">
+                        <button type="button" class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 whitespace-nowrap inline-flex items-center justify-center gap-1"
+                            onclick="openShots('cc', 1)">
+                        <i class="fas fa-images me-2"></i> <span data-i18n="btn-shots">See Examples</span>
+                    </button>
+                        <a class="bg-[#595BA5] hover:bg-[#132144] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 whitespace-nowrap inline-flex items-center justify-center gap-1"
+                       href="mysql/files/cost-control-demo.sql" download>
+                        <i class="fas fa-download me-2"></i> <span data-i18n="btn-dl-demo">Download SQL + Data</span>
+                    </a>
+                        <a class="bg-[#132144] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 whitespace-nowrap inline-flex items-center justify-center gap-1"
                        href="https://dbdiagram.io/d/6979f3ffbd82f5fce2e29467" target="_blank">
                         <i class="fas fa-external-link-alt me-2"></i> <span data-i18n="btn-erd">Open ERD</span>
                     </a>
-                        <button class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 min-w-[8rem] inline-flex items-center justify-center gap-1"
+                        <button class="bg-[#A64641] hover:bg-[#595BA5] text-white text-sm font-bold py-2 px-4 rounded-full text-center transition-colors flex-1 whitespace-nowrap inline-flex items-center justify-center gap-1"
                             onclick="copyCodeFromFile('./mysql/cost-control.sql', this)">
                         <i class="fas fa-copy me-2"></i>
                         <span class="copy-text" data-i18n="btn-copy">Copy Code</span>
@@ -94,6 +194,17 @@
             </div>
 
         </section>
+
+        <!-- Image viewer for the ERDs and examples of both projects -->
+        <div id="shots" class="fixed inset-0 z-[300] bg-black/85 hidden items-center justify-center p-4" onclick="if (event.target === this) closeShots()">
+            <button type="button" onclick="closeShots()" aria-label="Close" class="absolute top-4 end-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white text-xl"><i class="fas fa-times"></i></button>
+            <button type="button" onclick="stepShots(-1)" aria-label="Previous" class="absolute start-2 md:start-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white text-xl"><i class="fas fa-chevron-left rtl:rotate-180"></i></button>
+            <button type="button" onclick="stepShots(1)" aria-label="Next" class="absolute end-2 md:end-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white text-xl"><i class="fas fa-chevron-right rtl:rotate-180"></i></button>
+            <figure class="w-full max-w-6xl px-10">
+                <img id="shot-img" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-lg bg-white">
+                <figcaption class="text-white text-center mt-3 font-bold"><span id="shot-cap"></span> <span id="shot-n" dir="ltr" class="text-white/60 text-sm ms-2"></span></figcaption>
+            </figure>
+        </div>
 
         <!-- Call to action -->
         <section class="w-full max-w-6xl mt-12 rounded-2xl shadow-xl p-8 text-center text-white bg-gradient-to-br from-[#132144] via-[#595BA5] to-[#A64641]">
@@ -121,22 +232,82 @@
     <script>
         const T = {
             en: {
-                'page-intro': 'Relational database design with an ERD and ready-to-run SQL.', 'page-count': '1 project',
+                'page-intro': 'Relational database design with an ERD and ready-to-run SQL.', 'page-count': '2 projects',
                 'cta-title': 'Like what you see?', 'cta-line': 'I can design a database like this around your workflow.',
                 'cta-hire': 'Hire Me', 'cta-wa': 'WhatsApp Me', 'wa-msg': "Hi Ahmed, I saw your MySQL projects and would like to talk about a project.",
                 'back-btn': 'Home', 'page-title': 'MySQL Projects',
                 'btn-erd': 'Open ERD', 'btn-copy': 'Copy Code',
                 'proj1-title': 'Cost Control System',
-                'proj1-desc': 'Architecture of a comprehensive cost control database. Includes 5 relational tables optimized for financial tracking.',
+                'proj1-desc': 'A MySQL 8 database that compares the monthly budget of every department and cost category with what was actually spent, and saves the gap as a variance report. Shown here with fake data for 2026.',
+                'cc-b-tables': '5 tables', 'cc-b-data': '1,310 fake costs',
+                'cc-what-title': 'What it answers',
+                'cc-what1': 'How much did each department plan to spend, and how much did it really spend, every month?',
+                'cc-what2': 'Which budget lines went over, by how much, and by what %?',
+                'cc-what3': 'How did each department do over the whole year?',
+                'cc-guard-title': 'Rules the database enforces',
+                'cc-guard1': 'Only one budget per department, category and month.',
+                'cc-guard2': 'Months 1 to 12 only, and no negative amounts.',
+                'cc-guard3': 'No cost without a real department and category.',
+                'cc-thumb1': 'Data rules', 'cc-thumb2': 'Monthly variance', 'cc-thumb3': 'Year by department',
+                'cc-shot0': 'ERD: 5 tables and how they connect',
+                'cc-shot1': 'Constraints rejecting bad rows (real MySQL errors)',
+                'cc-shot2': 'Variance report for November 2026',
+                'cc-shot3': '2026 by department: budget, spend and variance',
+                'proj2-title': 'Barber Shop Booking Database (barbar)',
+                'proj2-desc': 'A MySQL 8 database for a barber shop: barbers, customers, services, bookings, offers, ratings and monthly pay. The rules live inside the database itself, so no app can save a wrong booking. Table and column names are in Arabic; shown here with fake data.',
+                'b-tables': '8 tables', 'b-data': '3,666 fake bookings',
+                'guard-title': 'What the database prevents on its own',
+                'guard1': 'Two bookings for the same barber at the same time.',
+                'guard2': 'Adding a service that pushes a booking into the next one.',
+                'guard3': 'Moving or rescheduling a booking onto a busy slot.',
+                'guard4': 'Booking with a barber who stopped working, or stopping a barber who still has bookings.',
+                'guard5': 'Wrong prices: the service price and duration are copied into each visit automatically.',
+                'guard6': 'Every changed or cancelled booking is logged, so the cashier knows whom to call.',
+                'btn-shots': 'See Examples', 'btn-dl-demo': 'Download SQL + Data',
+                'thumb1': 'Triggers', 'thumb2': 'Monthly pay', 'thumb3': 'Who to call',
+                'shot0': 'ERD: 8 tables and how they connect',
+                'shot1': 'Triggers rejecting wrong bookings (real MySQL errors)',
+                'shot2': 'Monthly pay for each barber (a view)',
+                'shot3': 'Changed bookings waiting for a call (a view)',
             },
             ar: {
-                'page-intro': 'تصميم قواعد بيانات علائقية مع مخطط ERD وأكواد SQL جاهزة للتشغيل.', 'page-count': 'مشروع واحد',
+                'page-intro': 'تصميم قواعد بيانات علائقية مع مخطط ERD وأكواد SQL جاهزة للتشغيل.', 'page-count': 'مشروعان',
                 'cta-title': 'أعجبك العمل؟', 'cta-line': 'أستطيع أن أصمم لك قاعدة بيانات مثلها تناسب طريقة عملك.',
                 'cta-hire': 'اطلب الخدمة', 'cta-wa': 'تواصل عبر واتساب', 'wa-msg': 'مرحباً أحمد، شاهدت مشاريع MySQL على موقعك وأود التحدث معك عن مشروع.',
                 'back-btn': 'الرئيسية', 'page-title': 'مشاريع MySQL',
                 'btn-erd': 'عرض ERD', 'btn-copy': 'نسخ الكود',
                 'proj1-title': 'نظام مراقبة التكاليف',
-                'proj1-desc': 'تصميم قاعدة بيانات شاملة لمراقبة التكاليف. تتضمن 5 جداول مترابطة محسنة للتتبع المالي.',
+                'proj1-desc': 'قاعدة بيانات MySQL 8 تقارن الميزانية الشهرية لكل قسم وكل بند تكلفة بما صُرف فعلاً، وتحفظ الفرق في تقرير انحراف. العرض هنا ببيانات وهمية لسنة 2026.',
+                'cc-b-tables': '5 جداول', 'cc-b-data': '1,310 مصروفاً وهمياً',
+                'cc-what-title': 'الأسئلة التي تجيب عنها',
+                'cc-what1': 'كم خطّط كل قسم أن يصرف، وكم صرف فعلاً، في كل شهر؟',
+                'cc-what2': 'أي بنود الميزانية تجاوزت المخطط، وبكم، وبأي نسبة؟',
+                'cc-what3': 'كيف كان أداء كل قسم على مدار السنة كلها؟',
+                'cc-guard-title': 'القواعد التي تفرضها قاعدة البيانات',
+                'cc-guard1': 'ميزانية واحدة فقط لكل قسم وبند وشهر.',
+                'cc-guard2': 'الشهور من 1 إلى 12 فقط، ولا مبالغ بالسالب.',
+                'cc-guard3': 'لا مصروف بدون قسم وبند موجودين فعلاً.',
+                'cc-thumb1': 'القيود', 'cc-thumb2': 'انحراف الشهر', 'cc-thumb3': 'السنة لكل قسم',
+                'cc-shot0': 'مخطط ERD: 5 جداول والعلاقات بينها',
+                'cc-shot1': 'القيود ترفض البيانات الخاطئة (رسائل MySQL حقيقية)',
+                'cc-shot2': 'تقرير الانحراف لشهر نوفمبر 2026',
+                'cc-shot3': 'سنة 2026 لكل قسم: الميزانية والمصروف والانحراف',
+                'proj2-title': 'قاعدة بيانات حجوزات محل حلاقة (barbar)',
+                'proj2-desc': 'قاعدة بيانات MySQL 8 لمحل حلاقة: الحلاقون والعملاء والخدمات والحجوزات والعروض والتقييمات وحساب الشهر. القواعد موجودة داخل قاعدة البيانات نفسها، فلا يستطيع أي برنامج أن يسجّل حجزاً خاطئاً. أسماء الجداول والأعمدة بالعربية، والعرض هنا ببيانات وهمية.',
+                'b-tables': '8 جداول', 'b-data': '3,666 حجزاً وهمياً',
+                'guard-title': 'ما تمنعه قاعدة البيانات وحدها',
+                'guard1': 'حجزان للحلاق نفسه في الوقت نفسه.',
+                'guard2': 'إضافة خدمة تجعل الحجز يدخل في الحجز التالي.',
+                'guard3': 'نقل حجز أو تغيير موعده إلى وقت محجوز.',
+                'guard4': 'الحجز مع حلاق متوقف، أو إيقاف حلاق لديه حجوزات قادمة.',
+                'guard5': 'الأسعار الخاطئة: سعر الخدمة ومدتها يُنسخان إلى الزيارة تلقائياً.',
+                'guard6': 'أي حجز يتغيّر أو يُلغى يُسجَّل، ليعرف الكاشير بمن يتصل.',
+                'btn-shots': 'شاهد الأمثلة', 'btn-dl-demo': 'تحميل SQL مع البيانات',
+                'thumb1': 'الحماية', 'thumb2': 'حساب الشهر', 'thumb3': 'بمن نتصل',
+                'shot0': 'مخطط ERD: 8 جداول والعلاقات بينها',
+                'shot1': 'الـ Triggers ترفض الحجوزات الخاطئة (رسائل MySQL حقيقية)',
+                'shot2': 'حساب كل حلاق في الشهر (View)',
+                'shot3': 'الحجوزات المتغيّرة التي تنتظر اتصالاً (View)',
             }
         };
 
@@ -148,6 +319,39 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => applyLanguage(T, currentLang));
+
+        // barbar image viewer
+        // each project: its images (in mysql/images/) and the T key prefix of their captions
+        const GALLERIES = {
+            barbar: {cap: 'shot', files: ['barbar-erd.jpg', 'barbar-guard.jpg', 'barbar-pay.jpg', 'barbar-notify.jpg']},
+            cc: {cap: 'cc-shot', files: ['cost-control-erd.jpg', 'cost-control-guard.jpg', 'cost-control-variance.jpg', 'cost-control-year.jpg']},
+        };
+        let SHOTS = GALLERIES.barbar.files, shotCap = 'shot', shotAt = 0;
+        function showShot() {
+            document.getElementById('shot-img').src = 'mysql/images/' + SHOTS[shotAt];
+            document.getElementById('shot-cap').textContent = T[currentLang][shotCap + shotAt];
+            document.getElementById('shot-n').textContent = (shotAt + 1) + ' / ' + SHOTS.length;
+        }
+        function openShots(set, i) {
+            SHOTS = GALLERIES[set].files; shotCap = GALLERIES[set].cap;
+            shotAt = i; showShot();
+            const box = document.getElementById('shots');
+            box.classList.remove('hidden'); box.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeShots() {
+            const box = document.getElementById('shots');
+            box.classList.add('hidden'); box.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        function stepShots(d) { shotAt = (shotAt + d + SHOTS.length) % SHOTS.length; showShot(); }
+        document.addEventListener('keydown', e => {
+            if (document.getElementById('shots').classList.contains('hidden')) return;
+            const rtl = document.documentElement.dir === 'rtl';
+            if (e.key === 'Escape') closeShots();
+            else if (e.key === 'ArrowRight') stepShots(rtl ? -1 : 1);
+            else if (e.key === 'ArrowLeft') stepShots(rtl ? 1 : -1);
+        });
 
         async function copyCodeFromFile(filePath, button) {
             const textSpan = button.querySelector('.copy-text');
